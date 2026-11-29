@@ -70,6 +70,8 @@ export class AuthService {
           environment.authToken = '';
           this.updateStorage();
 
+          this.core.navigate("/auth/login");
+
           this.core.errorToast(
             undefined, 'Su sesión anterior ha sido cerrada por seguridad', 15000
           );
