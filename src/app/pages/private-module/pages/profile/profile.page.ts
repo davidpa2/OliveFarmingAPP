@@ -57,6 +57,7 @@ export class ProfilePage implements OnInit {
 
   loadUserProfile() {
     this.isLoading.set(true);
+
     this.core.auth.getMe(
       (user: UserMeDto) => {
         this.userInfo.set(user);
@@ -126,6 +127,7 @@ export class ProfilePage implements OnInit {
 
   openInsertPlot() {
     this.editingPlotId.set(null);
+
     this.plotForm.reset({
       provinceCode: '14',
       municipalityCode: '',
@@ -139,11 +141,13 @@ export class ProfilePage implements OnInit {
       variety: 'Picual',
       isIrrigated: false
     });
+
     this.plotFormMode.set('insert');
   }
 
   setEditPlot(plot: PlotDto) {
     this.editingPlotId.set(plot.id ?? null);
+
     this.plotForm.patchValue({
       provinceCode: plot.provinceCode.toString() ?? '14',
       municipalityCode: plot.municipalityCode.toString() ?? '',
@@ -157,11 +161,13 @@ export class ProfilePage implements OnInit {
       variety: plot.variety ?? '',
       isIrrigated: plot.isIrrigated ?? false
     });
+
     this.plotFormMode.set('edit');
   }
 
   managePlotForm() {
     if (this.plotForm.invalid) return;
+
     this.isSavingPlot.set(true);
 
     const raw = this.plotForm.getRawValue();
@@ -195,6 +201,7 @@ export class ProfilePage implements OnInit {
 
     const onError = async (err: any) => {
       this.isSavingPlot.set(false);
+
       const toast = await this.core.toastCtrl.create({
         message: err?.error || 'Error al guardar la parcela',
         duration: 2500,
@@ -224,6 +231,9 @@ export class ProfilePage implements OnInit {
               id,
               async () => {
                 this.loadPlots();
+
+                if (this.editingPlotId() === id) this.plotFormMode.set('hidden');
+
                 const toast = await this.core.toastCtrl.create({
                   message: 'Parcela eliminada',
                   duration: 2000,
