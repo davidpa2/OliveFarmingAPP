@@ -44,7 +44,7 @@
             </ion-grid>
         </ion-card>
 
-        <!-- SECCIÓN 2: FUNCIONALIDAD LLUVIAS -->
+        <!-- SECTION 2: RAIN FUNCTIONALITY -->
         <ion-card class="feature-card animation-fade-in delay-1">
             <ion-grid class="ion-no-padding">
                 <!-- class "reverse-row-mobile" para asegurar que la imagen quede arriba en móviles -->
@@ -84,8 +84,43 @@
             </ion-grid>
         </ion-card>
 
+        <!-- SECTION 3: CUE FUNCTIONALITY -->
+        <ion-card class="feature-card animation-fade-in delay-2">
+            <ion-grid class="ion-no-padding">
+                <ion-row class="ion-align-items-stretch">
+
+                    <ion-col size="12" size-md="6" class="image-col">
+                        <img src="assets/Cue.jpg" alt="Fotografía de cuaderno de campo y olivar" class="feature-image">
+                    </ion-col>
+
+                    <ion-col size="12" size-md="6" class="ion-padding text-col">
+                        <div class="text-content">
+                            <h2 class="section-title">Cuaderno de Campo (CUE)</h2>
+                            <p>Lleve el registro fitosanitario de su explotación al día y listo para la PAC:</p>
+
+                            <ion-list lines="none" class="transparent-list">
+                                <ion-item>
+                                    <ion-icon name="map-outline" color="primary" slot="start"></ion-icon>
+                                    <ion-label class="ion-text-wrap">Gestiona tus recintos SIGPAC y los datos de tu explotación (REAFA, ROPO e ITEAF)</ion-label>
+                                </ion-item>
+                                <ion-item>
+                                    <ion-icon name="flask-outline" color="primary" slot="start"></ion-icon>
+                                    <ion-label class="ion-text-wrap">Anota tratamientos fitosanitarios con cálculo automático de dosis y superficie</ion-label>
+                                </ion-item>
+                                <ion-item>
+                                    <ion-icon name="download-outline" color="primary" slot="start"></ion-icon>
+                                    <ion-label class="ion-text-wrap">Exporta tu cuaderno mensual a Excel en un clic</ion-label>
+                                </ion-item>
+                            </ion-list>
+                        </div>
+                    </ion-col>
+
+                </ion-row>
+            </ion-grid>
+        </ion-card>
+
         <!-- CALL TO ACTION (CTA) -->
-        <div class="cta-section ion-text-center ion-margin-top animation-slide-up delay-2">
+        <div class="cta-section ion-text-center ion-margin-top animation-slide-up delay-3">
             @if (core.isLoggedIn) {
             <ion-button shape="round" size="large" class="btn-shadow" (click)="core.navigate('/private/dashboard')">
                 <ion-icon slot="start" name="apps-outline"></ion-icon>
