@@ -7,14 +7,14 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
-import { RainLog } from '../../models/rain-log';
+import { SeasonKilogramsDto } from '../../models/season-kilograms-dto';
 
-export interface FindBySeason$Plain$Params {
+export interface SeasonKilograms$Plain$Params {
   seasonName?: string;
 }
 
-export function findBySeason$Plain(http: HttpClient, rootUrl: string, params?: FindBySeason$Plain$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<RainLog>>> {
-  const rb = new RequestBuilder(rootUrl, findBySeason$Plain.PATH, 'get');
+export function seasonKilograms$Plain(http: HttpClient, rootUrl: string, params?: SeasonKilograms$Plain$Params, context?: HttpContext): Observable<StrictHttpResponse<SeasonKilogramsDto>> {
+  const rb = new RequestBuilder(rootUrl, seasonKilograms$Plain.PATH, 'get');
   if (params) {
     rb.query('seasonName', params.seasonName, {});
   }
@@ -24,9 +24,9 @@ export function findBySeason$Plain(http: HttpClient, rootUrl: string, params?: F
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<Array<RainLog>>;
+      return r as StrictHttpResponse<SeasonKilogramsDto>;
     })
   );
 }
 
-findBySeason$Plain.PATH = '/api/Rain/season';
+seasonKilograms$Plain.PATH = '/api/OliveTicket/seasonKilograms';

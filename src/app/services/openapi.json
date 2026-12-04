@@ -413,6 +413,230 @@
         }
       }
     },
+    "/api/OliveTicket/season": {
+      "get": {
+        "tags": [
+          "OliveTicket"
+        ],
+        "operationId": "OliveTicketFindBySeason",
+        "parameters": [
+          {
+            "name": "seasonName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OliveTicket"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OliveTicket"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OliveTicket"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/OliveTicket": {
+      "post": {
+        "tags": [
+          "OliveTicket"
+        ],
+        "operationId": "NewOliveTicket",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OliveTicketCreateDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OliveTicketCreateDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OliveTicketCreateDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "OliveTicket"
+        ],
+        "operationId": "EditOliveTicket",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditOliveTicketDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditOliveTicketDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditOliveTicketDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/OliveTicket/{id}": {
+      "delete": {
+        "tags": [
+          "OliveTicket"
+        ],
+        "operationId": "DeleteOliveTicket",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/OliveTicket/seasonKilograms": {
+      "get": {
+        "tags": [
+          "OliveTicket"
+        ],
+        "operationId": "SeasonKilograms",
+        "parameters": [
+          {
+            "name": "seasonName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonKilogramsDTO"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonKilogramsDTO"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonKilogramsDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Ping": {
       "get": {
         "tags": [
@@ -430,7 +654,7 @@
         "tags": [
           "Rain"
         ],
-        "operationId": "FindBySeason",
+        "operationId": "RainFindBySeason",
         "parameters": [
           {
             "name": "seasonName",
@@ -926,6 +1150,63 @@
         },
         "additionalProperties": false
       },
+      "EditOliveTicketDTO": {
+        "required": [
+          "seasonName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ticketNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kilograms": {
+            "type": "number",
+            "format": "double"
+          },
+          "product": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "efficiency": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalOil": {
+            "type": "number",
+            "format": "double"
+          },
+          "acidityPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "grease": {
+            "type": "number",
+            "format": "double"
+          },
+          "oliveTrees": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seasonName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "EditRainLogDTO": {
         "required": [
           "seasonName"
@@ -958,6 +1239,120 @@
         "type": "object",
         "properties": {
           "jwt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OliveTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ticketNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kilograms": {
+            "type": "number",
+            "format": "double"
+          },
+          "product": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "efficiency": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalOil": {
+            "type": "number",
+            "format": "double"
+          },
+          "acidityPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "grease": {
+            "type": "number",
+            "format": "double"
+          },
+          "oliveTrees": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seasonId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "OliveTicketCreateDTO": {
+        "required": [
+          "seasonName"
+        ],
+        "type": "object",
+        "properties": {
+          "ticketNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kilograms": {
+            "type": "number",
+            "format": "double"
+          },
+          "product": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "efficiency": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalOil": {
+            "type": "number",
+            "format": "double"
+          },
+          "acidityPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "grease": {
+            "type": "number",
+            "format": "double"
+          },
+          "oliveTrees": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "seasonName": {
             "type": "string",
             "nullable": true
           }
@@ -1122,6 +1517,16 @@
           "seasonCount": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeasonKilogramsDTO": {
+        "type": "object",
+        "properties": {
+          "kilograms": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -1475,6 +1880,9 @@
   "tags": [
     {
       "name": "Cue"
+    },
+    {
+      "name": "OliveTicket"
     },
     {
       "name": "Ping"
