@@ -9,6 +9,7 @@ import { RainService } from './rain.service';
 import { CueService } from './cue.service';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from './api/api-configuration';
+import { OliveTicketService } from './olive-ticket.service';
 
 @Injectable({ providedIn: 'root' })
 export class CoreProvider {
@@ -18,6 +19,8 @@ export class CoreProvider {
     public season: SeasonsService,
     public rain: RainService,
     public cue: CueService,
+    public oliveTicket: OliveTicketService,
+
     public navCtrl: NavController,
     public toastCtrl: ToastController,
     public popoverCtrl: PopoverController,
