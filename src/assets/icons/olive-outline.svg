@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32">
+    
+    <ellipse cx="192" cy="312" rx="108" ry="136" transform="rotate(30 192 312)" />
+    
+    <path d="M152 264 Q140 290 146 318" transform="rotate(30 192 312)" />
+    
+    <path d="M260 194 C272 156 288 126 260 76" />
+    
+    <path d="M276 140 Q350 62 428 130 Q362 210 276 140 Z" />
+  </g>
+</svg>

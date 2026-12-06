@@ -1,0 +1,300 @@
+<app-navbar></app-navbar>
+
+<ion-content color="light">
+
+  @if (isLoading) {
+    <!-- Skeleton Form Button -->
+    <div class="ion-text-center ion-margin-bottom ion-margin-top animation-fade-in">
+      <ion-skeleton-text [animated]="true" style="width: 220px; height: 44px; border-radius: 22px; margin: 0 auto;"></ion-skeleton-text>
+    </div>
+
+    <!-- Skeleton Table -->
+    <ion-card class="table-card animation-fade-in">
+      <ion-list lines="full">
+        <ion-list-header color="primary" class="ion-no-padding list-header">
+          <ion-grid>
+            <ion-row class="ion-align-items-center">
+              <ion-col size="4"><ion-label>Vale / Fecha</ion-label></ion-col>
+              <ion-col size="4" class="ion-text-center"><ion-label>Kilos</ion-label></ion-col>
+              <ion-col size="4" class="ion-text-end"><ion-label>Acciones</ion-label></ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-list-header>
+
+        @for (i of [1, 2, 3]; track i) {
+          <ion-item class="grid-item">
+            <ion-grid>
+              <ion-row class="ion-align-items-center">
+                <ion-col size="4">
+                  <ion-skeleton-text [animated]="true" style="width: 80%; height: 18px; border-radius: 4px;"></ion-skeleton-text>
+                </ion-col>
+                <ion-col size="4" class="ion-text-center">
+                  <ion-skeleton-text [animated]="true" style="width: 65px; height: 22px; border-radius: 12px; margin: 0 auto;"></ion-skeleton-text>
+                </ion-col>
+                <ion-col size="4" style="display: flex; justify-content: flex-end; gap: 10px;">
+                  <ion-skeleton-text [animated]="true" style="width: 30px; height: 30px; border-radius: 50%; margin: 0;"></ion-skeleton-text>
+                  <ion-skeleton-text [animated]="true" style="width: 30px; height: 30px; border-radius: 50%; margin: 0;"></ion-skeleton-text>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-item>
+        }
+
+        <ion-item color="secondary" class="grid-item total-row">
+          <ion-grid>
+            <ion-row class="ion-align-items-center">
+              <ion-col size="4"><strong>Total Temporada:</strong></ion-col>
+              <ion-col size="4" class="ion-text-center">
+                <ion-skeleton-text [animated]="true" style="width: 55px; height: 18px; margin: 0 auto;"></ion-skeleton-text>
+              </ion-col>
+              <ion-col size="4"></ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+  } @else {
+    <div class="page-container">
+
+      <!-- Season selector -->
+      <div class="season-selector ion-padding-horizontal ion-margin-top">
+        <ion-text color="medium">
+          <h4 class="season-title">Temporada agrícola</h4>
+        </ion-text>
+
+        @if (core.season.seasons.length > 0) {
+          <ion-segment [value]="selectedTab" mode="ios" scrollable="true" class="ion-margin-bottom">
+            @for (season of core.season.seasons; track season) {
+              <ion-segment-button [value]="season" (click)="changeSeason(season)">
+                <ion-label>{{season}}</ion-label>
+              </ion-segment-button>
+            }
+          </ion-segment>
+        }
+      </div>
+
+      <!-- Form button -->
+      @if (!isOlderSeason && formMode === 'hidden' && oliveTicketSeasons[selectedTab] !== undefined) {
+        <div class="ion-text-center ion-margin-bottom animation-fade-in">
+          <ion-button shape="round" class="btn-shadow" (click)="openInsertForm()">
+            <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+            Añadir vale de aceituna
+          </ion-button>
+        </div>
+      }
+
+      <!-- Insert/Edit form -->
+      @if (formMode !== 'hidden') {
+        <ion-card class="form-card animation-slide-down">
+          <ion-card-header>
+            <ion-card-title color="primary">
+              {{ formMode === 'insert' ? 'Nuevo vale de aceituna' : 'Editar vale #' + editingOliveTicket?.ticketNumber }}
+            </ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <form [formGroup]="ticketForm">
+
+              <!-- Fila 1: Nº Vale y Fecha -->
+              <ion-row>
+                <ion-col size="12" size-md="6">
+                  <ion-input type="number" formControlName="ticketNumber" label="Nº de vale"
+                    labelPlacement="floating" placeholder="Ej. 1045" fill="outline" shape="round">
+                    <ion-icon slot="end" name="receipt-outline" color="primary"></ion-icon>
+                  </ion-input>
+                </ion-col>
+
+                <ion-col size="12" size-md="6">
+                  <ion-input id="ticketDatePopover" [value]="ticketForm.get('date')?.value | date:'dd/MM/yyyy'"
+                    type="text" label="Fecha" labelPlacement="floating" readonly fill="outline" shape="round">
+                    <ion-icon slot="end" name="calendar-outline" color="primary"></ion-icon>
+                  </ion-input>
+                  <ion-popover trigger="ticketDatePopover" alignment="center">
+                    <ng-template>
+                      <ion-datetime [value]="ticketForm.get('date')?.value" (ionChange)="changeDate($event)" presentation="date"></ion-datetime>
+                    </ng-template>
+                  </ion-popover>
+                </ion-col>
+              </ion-row>
+
+              <!-- Kilograms and olive trees cuantity -->
+              <ion-row class="ion-margin-top">
+                <ion-col size="6">
+                  <ion-input type="number" formControlName="kilograms" (ionInput)="calculateTotalOil()"
+                    label="Kilos (kg)" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
+                    <ion-icon slot="end" name="scale-outline" color="primary"></ion-icon>
+                  </ion-input>
+                </ion-col>
+
+                <ion-col size="6">
+                  <ion-input type="number" formControlName="oliveTrees"
+                    label="Olivos" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
+                    <ion-icon slot="end" name="leaf-outline" color="primary"></ion-icon>
+                  </ion-input>
+                </ion-col>
+              </ion-row>
+
+              <!-- Product and state -->
+              <ion-row class="ion-margin-top">
+                <ion-col size="12" size-md="6">
+                  <ion-input type="text" formControlName="product" label="Producto / Variedad"
+                    labelPlacement="floating" placeholder="Ej. Picual / Molino" fill="outline" shape="round">
+                  </ion-input>
+                </ion-col>
+
+                <ion-col size="12" size-md="6">
+                  <ion-select formControlName="state" label="Estado / Procedencia"
+                    labelPlacement="floating" fill="outline" shape="round">
+                    <ion-select-option value="Árbol">Árbol (Vuelo)</ion-select-option>
+                    <ion-select-option value="Suelo">Suelo</ion-select-option>
+                    <ion-select-option value="Mezcla">Mezcla</ion-select-option>
+                  </ion-select>
+                </ion-col>
+              </ion-row>
+
+              <!-- Efficiency and total oil -->
+              <ion-row class="ion-margin-top">
+                <ion-col size="6">
+                  <ion-input type="number" step="0.01" formControlName="efficiency" (ionInput)="calculateTotalOil()"
+                    label="Rendimiento (%)" labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">
+                  </ion-input>
+                </ion-col>
+
+                <ion-col size="6">
+                  <ion-input type="number" step="0.01" formControlName="totalOil"
+                    label="Aceite total (kg)" labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">
+                    <ion-icon slot="end" name="water-outline" color="primary"></ion-icon>
+                  </ion-input>
+                </ion-col>
+              </ion-row>
+
+              <!-- Acidity and grease -->
+              <ion-row class="ion-margin-top">
+                <ion-col size="6">
+                  <ion-input type="number" step="0.01" formControlName="acidityPercentage"
+                    label="Acidez (%)" labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">
+                  </ion-input>
+                </ion-col>
+
+                <ion-col size="6">
+                  <ion-input type="number" step="0.01" formControlName="grease"
+                    label="Grasa s/seco (%)" labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">
+                  </ion-input>
+                </ion-col>
+              </ion-row>
+
+              <div class="action-buttons ion-margin-top">
+                <ion-button shape="round" [disabled]="ticketForm.invalid" (click)="manageTicketForm()">
+                  <ion-icon slot="start" name="save-outline"></ion-icon>
+                  Guardar
+                </ion-button>
+
+                @if (oliveTicketSeasons[selectedTab]) {
+                  <ion-button shape="round" color="medium" fill="clear" (click)="formMode = 'hidden'">
+                    Cancelar
+                  </ion-button>
+                }
+              </div>
+
+            </form>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      <!-- Olive tickets list -->
+      @if (oliveTicketSeasons[selectedTab]?.length) {
+        <ion-card class="table-card">
+          <ion-list lines="full">
+
+            <ion-list-header color="primary" class="ion-no-padding list-header">
+              <ion-grid>
+                <ion-row class="ion-align-items-center">
+                  <ion-col [size]="!isOlderSeason ? 5 : 6">
+                    <ion-label>Vale / Fecha</ion-label>
+                  </ion-col>
+                  <ion-col [size]="!isOlderSeason ? 4 : 6" class="ion-text-center">
+                    <ion-label>Kilos / Rend.</ion-label>
+                  </ion-col>
+
+                  @if (!isOlderSeason) {
+                    <ion-col size="3" class="ion-text-end">
+                      <ion-label>Acciones</ion-label>
+                    </ion-col>
+                  }
+                </ion-row>
+              </ion-grid>
+            </ion-list-header>
+
+            @for (oliveTicket of oliveTicketSeasons[selectedTab]; track oliveTicket.id; let i = $index) {
+              <ion-item [id]="i" [class.appearTr]="newLogPosition === i" class="grid-item">
+                <ion-grid>
+                  <ion-row class="ion-align-items-center">
+                    <ion-col [size]="!isOlderSeason ? 5 : 6">
+                      <div><strong>#{{oliveTicket.ticketNumber}}</strong> · {{oliveTicket.date | date:'dd/MM/yy'}}</div>
+                      <ion-note color="medium" style="font-size: 0.8rem;">
+                        {{oliveTicket.state}} · {{oliveTicket.product}}
+                      </ion-note>
+                    </ion-col>
+
+                    <ion-col [size]="!isOlderSeason ? 4 : 6" class="ion-text-center">
+                      <ion-badge color="secondary" mode="ios" class="liters-badge">
+                        {{oliveTicket.kilograms}} kg
+                      </ion-badge>
+                      @if (oliveTicket.efficiency) {
+                        <div style="font-size: 0.78rem; margin-top: 2px;">
+                          <ion-text color="medium">{{oliveTicket.efficiency}}% · {{oliveTicket.totalOil}} kg aceite</ion-text>
+                        </div>
+                      }
+                    </ion-col>
+
+                    @if (!isOlderSeason) {
+                      <ion-col size="3" class="ion-text-end">
+                        <ion-button fill="clear" color="medium" (click)="setEditForm(oliveTicket.id!)">
+                          <ion-icon slot="icon-only" name="create-outline" class="tableButton"></ion-icon>
+                        </ion-button>
+                        <ion-button fill="clear" color="danger" (click)="deleteOliveTicket(oliveTicket.id!); deleteLogPosition = i">
+                          <ion-icon slot="icon-only" name="trash-outline" class="tableButton"></ion-icon>
+                        </ion-button>
+                      </ion-col>
+                    }
+                  </ion-row>
+                </ion-grid>
+              </ion-item>
+            }
+
+            <!-- TOTALES -->
+            <ion-item color="secondary" class="grid-item total-row">
+              <ion-grid>
+                <ion-row class="ion-align-items-center">
+                  <ion-col [size]="!isOlderSeason ? 5 : 6">
+                    <strong>Total Temporada:</strong>
+                  </ion-col>
+                  <ion-col [size]="!isOlderSeason ? 4 : 6" class="ion-text-center">
+                    <strong>{{seasonsTotalKilograms[selectedTab]}} kg</strong>
+                  </ion-col>
+
+                  @if (!isOlderSeason) {
+                    <ion-col size="3"></ion-col>
+                  }
+                </ion-row>
+              </ion-grid>
+            </ion-item>
+          </ion-list>
+        </ion-card>
+      } @else if (oliveTicketSeasons[selectedTab] !== undefined) {
+        <!-- Empty State -->
+        <div class="empty-state ion-text-center ion-padding animation-fade-in">
+          <ion-icon name="receipt-outline" color="medium"></ion-icon>
+          <h3>Aún no hay vales</h3>
+          <p>Añade el primer vale de aceituna de esta temporada para empezar el seguimiento.</p>
+        </div>
+      }
+
+      <!-- <ion-card id="RainChart" class="chart-card ion-margin-top ion-padding" [class.ion-hide]="!oliveTicketSeasons[selectedTab]?.length">
+        <canvas #RainChart>{{ chart }}</canvas>
+      </ion-card> -->
+
+    </div>
+  }
+</ion-content>

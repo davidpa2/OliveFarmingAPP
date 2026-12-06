@@ -9,6 +9,7 @@
 
     <ion-grid class="ion-no-padding">
       <ion-row>
+        <!-- RAIN COL -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card class="moduleCard rainyCard animationFadeIn">
             <!-- Overlay -->
@@ -45,6 +46,7 @@
           </ion-card>
         </ion-col>
 
+        <!-- CUE COL -->
         <ion-col size="12" size-md="6" size-lg="4">
           <ion-card class="moduleCard cueCard animationFadeIn" style="animation-delay: 0.1s;">
             <!-- Overlay -->
@@ -92,6 +94,42 @@
           </ion-card>
         </ion-col>
 
+        <!-- OLIVE TICKETS COL -->
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card class="moduleCard oliveTicketCard animationFadeIn">
+            <!-- Overlay -->
+            <div class="cardOverlay"></div>
+
+            <div class="cardContentWrapper">
+              <ion-card-header>
+                <div class="headerFlex">
+                  <ion-icon name="olive-outline" class="cardIcon"></ion-icon>
+                  <ion-card-title>Vales de aceituna</ion-card-title>
+                </div>
+              </ion-card-header>
+
+              <ion-card-content>
+                <p class="description">
+                  La temporada se contabiliza desde septiembre hasta agosto del año siguiente.
+                </p>
+
+                <div class="statsGlassbox ion-margin-vertical ion-text-center">
+                  <p class="statsLabel">Temporada {{core.season.currentSeason}}</p>
+                  <div class="litersHighlight">
+                    <span class="number">{{core.season.currentSeasonLiters}}</span>
+                    <span class="unit">Kg</span>
+                  </div>
+                </div>
+
+                <ion-button expand="block" shape="round" color="light" class="actionBtn"
+                  (click)="core.navigate('/private/olive-tickets')">
+                  Ver detalles
+                  <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+                </ion-button>
+              </ion-card-content>
+            </div>
+          </ion-card>
+        </ion-col>
       </ion-row>
     </ion-grid>
 
