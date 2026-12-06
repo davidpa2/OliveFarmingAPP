@@ -34,6 +34,7 @@ export class CoreProvider {
     this.season.init(this);
     this.rain.init(this);
     this.cue.init(this);
+    this.oliveTicket.init(this);
   }
 
   public get user() {

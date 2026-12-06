@@ -25,7 +25,7 @@ export class OliveTicketService {
 
   }
 
-  public saveRainLog(
+  public saveOliveTicket(
     data: OliveTicketCreateDto,
     cbSuccess: Function,
     cbErr: Function
@@ -108,7 +108,7 @@ export class OliveTicketService {
 
   public findBySeason(
     data: OliveTicketFindBySeason$Json$Params,
-    cbSuccess: (rainLogs: OliveTicket[]) => void,
+    cbSuccess: (oliveTickets: OliveTicket[]) => void,
     cbErr: Function
   ) {
 
@@ -133,9 +133,9 @@ export class OliveTicketService {
     })
   }
 
-  public seasonLiters(
+  public seasonKilograms(
     data: SeasonKilograms$Json$Params,
-    cbSuccess: (rainLogs: SeasonKilogramsDto) => void,
+    cbSuccess: (oliveTickets: SeasonKilogramsDto) => void,
     cbErr: Function
   ) {
 

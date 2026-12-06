@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { CoreProvider } from './core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from './api/api-configuration';
-import { addSeason, getAllSeasons$Json, seasonLiters$Json } from './api/functions';
+import { addSeason, getAllSeasons$Json, seasonKilograms$Json, seasonLiters$Json } from './api/functions';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,7 @@ export class SeasonsService {
   seasons: string[] = [];
   currentSeason: string = '';
   currentSeasonLiters: number = null;
+  currentSeasonKilograms: number = null;
 
   private http = inject(HttpClient);
   private apiConfig = inject(ApiConfiguration);
@@ -34,6 +35,7 @@ export class SeasonsService {
             next: res => {
               this.seasons.push(this.currentSeason)
               this.currentSeasonLiters = 0;
+              this.currentSeasonKilograms = 0;
               console.log('A new season has been created');
             },
             error: err => {
@@ -41,15 +43,28 @@ export class SeasonsService {
             }
           })
         } else {
-          seasonLiters$Json(this.http, this.apiConfig.rootUrl, {seasonName: this.currentSeason}).subscribe({
-            next: res => {
-              this.currentSeasonLiters = res.body.liters || 0;
-            },
-            error: err => {
-              console.log(err);
-            }
-          })
+          this.loadCurrentYearStatistics();
         }
+      },
+      error: err => {
+        console.log(err);
+      }
+    })
+  }
+
+  private loadCurrentYearStatistics() {
+    seasonLiters$Json(this.http, this.apiConfig.rootUrl, { seasonName: this.currentSeason }).subscribe({
+      next: res => {
+        this.currentSeasonLiters = res.body.liters || 0;
+      },
+      error: err => {
+        console.log(err);
+      }
+    })
+
+    seasonKilograms$Json(this.http, this.apiConfig.rootUrl, { seasonName: this.currentSeason }).subscribe({
+      next: res => {
+        this.currentSeasonLiters = res.body.kilograms || 0;
       },
       error: err => {
         console.log(err);
