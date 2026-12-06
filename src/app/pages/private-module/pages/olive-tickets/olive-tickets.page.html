@@ -119,7 +119,7 @@
               </ion-row>
 
               <!-- Kilograms and olive trees cuantity -->
-              <ion-row class="ion-margin-top">
+              <ion-row class="">
                 <ion-col size="6">
                   <ion-input type="number" formControlName="kilograms" (ionInput)="calculateTotalOil()"
                     label="Kilos (kg)" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
@@ -136,11 +136,15 @@
               </ion-row>
 
               <!-- Product and state -->
-              <ion-row class="ion-margin-top">
+              <ion-row class="">
                 <ion-col size="12" size-md="6">
-                  <ion-input type="text" formControlName="product" label="Producto / Variedad"
-                    labelPlacement="floating" placeholder="Ej. Picual / Molino" fill="outline" shape="round">
-                  </ion-input>
+                  <ion-select formControlName="product" label="Producto / Clasificación"
+                    labelPlacement="floating" placeholder="Selecciona IGC" fill="outline" shape="round"
+                    cancelText="Cancelar" okText="Aceptar">
+                    @for (option of productOptions; track option) {
+                      <ion-select-option [value]="option">{{ option }}</ion-select-option>
+                    }
+                  </ion-select>
                 </ion-col>
 
                 <ion-col size="12" size-md="6">
@@ -153,8 +157,26 @@
                 </ion-col>
               </ion-row>
 
+              <!-- Variety and Description -->
+              <ion-row class="">
+                <ion-col size="12" size-md="6">
+                  <ion-select formControlName="variety" label="Variedad" labelPlacement="floating" fill="outline" shape="round"
+                    cancelText="Cancelar" okText="Aceptar">
+                    @for (variety of varietyOptions; track variety) {
+                    <ion-select-option [value]="variety">{{ variety }}</ion-select-option>
+                    }
+                  </ion-select>
+                </ion-col>
+              
+                <ion-col size="12" size-md="6">
+                  <ion-textarea formControlName="description" label="Descripción / Zona del olivar" labelPlacement="floating"
+                    placeholder="Ej. Parte de arriba, junto al camino..." fill="outline" shape="round" [autoGrow]="true" rows="1">
+                  </ion-textarea>
+                </ion-col>
+              </ion-row>
+
               <!-- Efficiency and total oil -->
-              <ion-row class="ion-margin-top">
+              <ion-row class="">
                 <ion-col size="6">
                   <ion-input type="number" step="0.01" formControlName="efficiency" (ionInput)="calculateTotalOil()"
                     label="Rendimiento (%)" labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">
@@ -170,7 +192,7 @@
               </ion-row>
 
               <!-- Acidity and grease -->
-              <ion-row class="ion-margin-top">
+              <ion-row class="">
                 <ion-col size="6">
                   <ion-input type="number" step="0.01" formControlName="acidityPercentage"
                     label="Acidez (%)" labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">

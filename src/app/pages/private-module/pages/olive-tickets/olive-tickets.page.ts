@@ -38,6 +38,14 @@ export class OliveTicketsPage implements OnInit {
   ctx: any;
   @ViewChild('RainChart') rainChart!: ElementRef;
 
+  readonly productOptions: string[] = [
+    'IGC Octubre',
+    'IGC Noviembre',
+    'IGC Diciembre',
+    'IGC Enero'
+  ];
+  readonly varietyOptions: string[] = ['Picual', 'Picuda'];
+
   constructor(
     public core: CoreProvider,
     private datePipe: DatePipe,
@@ -47,13 +55,15 @@ export class OliveTicketsPage implements OnInit {
       ticketNumber: [null as number | null, [Validators.required, Validators.min(1)]],
       date: [new Date().toISOString(), Validators.required],
       kilograms: [null as number | null, [Validators.required, Validators.min(1)]],
-      product: ['IGC NOVIEMBRE', Validators.required],
+      product: [null as string | null, Validators.required],
       state: ['Árbol', Validators.required],
       efficiency: [null as number | null, [Validators.min(0), Validators.max(100)]],
       totalOil: [null as number | null, [Validators.min(0)]],
       acidityPercentage: [null as number | null, [Validators.min(0), Validators.max(100)]],
       grease: [null as number | null, [Validators.min(0), Validators.max(100)]],
-      oliveTrees: [null as number | null, [Validators.min(0)]]
+      oliveTrees: [null as number | null, [Validators.min(0)]],
+      variety: ['Picual', Validators.required],
+      description: ['']
     });
   }
 
@@ -75,13 +85,15 @@ export class OliveTicketsPage implements OnInit {
       ticketNumber: null,
       date: new Date().toISOString(),
       kilograms: null,
-      product: 'IGC NOVIEMBRE',
+      product: null,
       state: 'Árbol',
       efficiency: null,
       totalOil: null,
       acidityPercentage: null,
       grease: null,
-      oliveTrees: null
+      oliveTrees: null,
+      variety: 'Picual',
+      description: ['']
     });
   }
 
@@ -131,7 +143,9 @@ export class OliveTicketsPage implements OnInit {
       totalOil: Number(raw.totalOil) || 0,
       acidityPercentage: Number(raw.acidityPercentage) || 0,
       grease: Number(raw.grease) || 0,
-      oliveTrees: Number(raw.oliveTrees) || 0
+      oliveTrees: Number(raw.oliveTrees) || 0,
+      variety: raw.variety || 'Picual',
+      description: raw.description?.trim() || null
     };
 
     // Asegúrate de renombrar saveRainLog -> saveOliveTicket en OliveTicketService
@@ -170,7 +184,9 @@ export class OliveTicketsPage implements OnInit {
       totalOil: ticketToEdit.totalOil || null,
       acidityPercentage: ticketToEdit.acidityPercentage || null,
       grease: ticketToEdit.grease || null,
-      oliveTrees: ticketToEdit.oliveTrees || null
+      oliveTrees: ticketToEdit.oliveTrees || null,
+      variety: ticketToEdit.variety || 'Picual',
+      description: ticketToEdit.description || '',
     });
 
     document.querySelector('ion-content')?.scrollToTop(400);
@@ -192,7 +208,9 @@ export class OliveTicketsPage implements OnInit {
       totalOil: Number(raw.totalOil) || 0,
       acidityPercentage: Number(raw.acidityPercentage) || 0,
       grease: Number(raw.grease) || 0,
-      oliveTrees: Number(raw.oliveTrees) || 0
+      oliveTrees: Number(raw.oliveTrees) || 0,
+      variety: raw.variety || 'Picual',
+      description: raw.description?.trim() || null
     };
 
     this.core.oliveTicket.editOliveTicket(
