@@ -5,6 +5,7 @@ import { User } from '../models/user';
 export interface OliveTicket {
   acidityPercentage?: number;
   date?: string;
+  description?: string | null;
   efficiency?: number;
   grease?: number;
   id?: number;
@@ -17,4 +18,5 @@ export interface OliveTicket {
   totalOil?: number;
   user?: User;
   userId?: number;
+  variety?: string | null;
 }

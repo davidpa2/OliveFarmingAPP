@@ -4,6 +4,7 @@
 export interface EditOliveTicketDto {
   acidityPercentage?: number;
   date?: string;
+  description?: string | null;
   efficiency?: number;
   grease?: number;
   id?: number;
@@ -14,4 +15,5 @@ export interface EditOliveTicketDto {
   state?: string | null;
   ticketNumber?: number;
   totalOil?: number;
+  variety?: string | null;
 }

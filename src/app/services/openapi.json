@@ -1200,6 +1200,14 @@
             "type": "integer",
             "format": "int32"
           },
+          "variety": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
           "seasonName": {
             "type": "string",
             "nullable": true
@@ -1299,6 +1307,14 @@
             "type": "integer",
             "format": "int32"
           },
+          "variety": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
           "seasonId": {
             "type": "integer",
             "format": "int32"
@@ -1351,6 +1367,14 @@
           "oliveTrees": {
             "type": "integer",
             "format": "int32"
+          },
+          "variety": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
           },
           "seasonName": {
             "type": "string",
