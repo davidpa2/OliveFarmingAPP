@@ -64,7 +64,7 @@ export class SeasonsService {
 
     seasonKilograms$Json(this.http, this.apiConfig.rootUrl, { seasonName: this.currentSeason }).subscribe({
       next: res => {
-        this.currentSeasonLiters = res.body.kilograms || 0;
+        this.currentSeasonKilograms = res.body.kilograms || 0;
       },
       error: err => {
         console.log(err);
