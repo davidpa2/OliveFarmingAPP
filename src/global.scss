@@ -30,6 +30,15 @@ h1 {
     margin-left: 25px;
 }
 
+ion-accordion-group{
+    ion-accordion {
+        .ion-accordion-toggle-icon {
+            margin-right: 10px;
+            margin-left: -5px;
+        }
+    }
+}
+
 // Form
 .form-card {
     border-top: 4px solid var(--ion-color-primary);

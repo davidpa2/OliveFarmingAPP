@@ -248,43 +248,53 @@
               </ion-grid>
             </ion-list-header>
 
-            @for (oliveTicket of oliveTicketSeasons[selectedTab]; track oliveTicket.id; let i = $index) {
-              <ion-item [id]="i" [class.appearTr]="newLogPosition === i" class="grid-item">
-                <ion-grid>
-                  <ion-row class="ion-align-items-center">
-                    <ion-col [size]="!isOlderSeason ? 5 : 6">
-                      <div><strong>#{{oliveTicket.ticketNumber}}</strong> · {{oliveTicket.date | date:'dd/MM/yy'}}</div>
-                      <ion-note color="medium" style="font-size: 0.8rem;">
-                        {{oliveTicket.state}} · {{oliveTicket.product}}
-                      </ion-note>
-                    </ion-col>
+            <ion-accordion-group>
+              @for (oliveTicket of oliveTicketSeasons[selectedTab]; track oliveTicket.id; let i = $index) {
+                <ion-item [id]="i" [class.appearTr]="newLogPosition === i" class="grid-item">
+                  <ion-grid>
+                    <ion-row class="ion-align-items-center">
+                      
+                      <ion-accordion [value]="oliveTicket.id" toggleIconSlot="start">
+                        <ion-item slot="header">
+                          <ion-col [size]="!isOlderSeason ? 5 : 6">
+                            <div><strong>#{{oliveTicket.ticketNumber}}</strong> · {{oliveTicket.date | date:'dd/MM/yy'}}</div>
+                            <ion-note color="medium" style="font-size: 0.8rem;">
+                              {{oliveTicket.product}}
+                            </ion-note>
+                          </ion-col>
+                          
+                          <ion-col [size]="!isOlderSeason ? 4 : 6" class="ion-text-center">
+                            <ion-badge color="secondary" mode="ios" class="liters-badge">
+                              {{oliveTicket.kilograms}} kg
+                            </ion-badge>
+                            @if (oliveTicket.efficiency) {
+                              <div style="font-size: 0.78rem; margin-top: 2px;">
+                                <ion-text color="medium">{{oliveTicket.efficiency}}%</ion-text>
+                              </div>
+                            }
+                          </ion-col>
 
-                    <ion-col [size]="!isOlderSeason ? 4 : 6" class="ion-text-center">
-                      <ion-badge color="secondary" mode="ios" class="liters-badge">
-                        {{oliveTicket.kilograms}} kg
-                      </ion-badge>
-                      @if (oliveTicket.efficiency) {
-                        <div style="font-size: 0.78rem; margin-top: 2px;">
-                          <ion-text color="medium">{{oliveTicket.efficiency}}% · {{oliveTicket.totalOil}} kg aceite</ion-text>
-                        </div>
-                      }
-                    </ion-col>
+                          @if (!isOlderSeason) {
+                            <ion-col size="3" class="ion-text-end ion-no-padding">
+                              <ion-button fill="clear" color="medium" (click)="setEditForm(oliveTicket.id!)">
+                                <ion-icon slot="icon-only" name="create-outline" class="tableButton"></ion-icon>
+                              </ion-button>
+                              <ion-button fill="clear" color="danger" (click)="deleteOliveTicket(oliveTicket.id!); deleteLogPosition = i">
+                                <ion-icon slot="icon-only" name="trash-outline" class="tableButton"></ion-icon>
+                              </ion-button>
+                            </ion-col>
+                          }
+                        </ion-item>
 
-                    @if (!isOlderSeason) {
-                      <ion-col size="3" class="ion-text-end">
-                        <ion-button fill="clear" color="medium" (click)="setEditForm(oliveTicket.id!)">
-                          <ion-icon slot="icon-only" name="create-outline" class="tableButton"></ion-icon>
-                        </ion-button>
-                        <ion-button fill="clear" color="danger" (click)="deleteOliveTicket(oliveTicket.id!); deleteLogPosition = i">
-                          <ion-icon slot="icon-only" name="trash-outline" class="tableButton"></ion-icon>
-                        </ion-button>
-                      </ion-col>
-                    }
-                  </ion-row>
-                </ion-grid>
-              </ion-item>
-            }
-
+                        <div class="ion-padding" slot="content">First Content</div>
+                      </ion-accordion>
+                    
+                    </ion-row>
+                  </ion-grid>
+                </ion-item>
+              }
+            </ion-accordion-group>
+          
             <!-- TOTALES -->
             <ion-item color="secondary" class="grid-item total-row">
               <ion-grid>
@@ -304,6 +314,7 @@
             </ion-item>
           </ion-list>
         </ion-card>
+
       } @else if (oliveTicketSeasons[selectedTab] !== undefined) {
         <!-- Empty State -->
         <div class="empty-state ion-text-center ion-padding animation-fade-in">
