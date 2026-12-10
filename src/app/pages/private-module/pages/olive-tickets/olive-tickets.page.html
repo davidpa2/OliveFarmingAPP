@@ -276,17 +276,80 @@
 
                           @if (!isOlderSeason) {
                             <ion-col size="3" class="ion-text-end ion-no-padding">
-                              <ion-button fill="clear" color="medium" (click)="setEditForm(oliveTicket.id!)">
+                              <ion-button fill="clear" color="medium" (click)="$event.stopPropagation(); setEditForm(oliveTicket.id!)">
                                 <ion-icon slot="icon-only" name="create-outline" class="tableButton"></ion-icon>
                               </ion-button>
-                              <ion-button fill="clear" color="danger" (click)="deleteOliveTicket(oliveTicket.id!); deleteLogPosition = i">
+                              <ion-button fill="clear" color="danger" (click)="$event.stopPropagation(); deleteOliveTicket(oliveTicket.id!); deleteLogPosition = i">
                                 <ion-icon slot="icon-only" name="trash-outline" class="tableButton"></ion-icon>
                               </ion-button>
                             </ion-col>
                           }
                         </ion-item>
 
-                        <div class="ion-padding" slot="content">First Content</div>
+                        <div class="ticketDetails ion-padding" slot="content">
+                          <ion-grid class="ion-no-padding">
+                            <ion-row>
+                              <!-- Variety -->
+                              <ion-col size="6" size-md="4" class="detailCell">
+                                <span class="detailLabel">Variedad</span>
+                                <span class="detailValue">{{ oliveTicket.variety || 'Picual' }}</span>
+                              </ion-col>
+
+                              <!-- State -->
+                              <ion-col size="6" size-md="4" class="detailCell">
+                                <span class="detailLabel">Procedencia</span>
+                                <span class="detailValue">{{ oliveTicket.state || '—' }}</span>
+                              </ion-col>
+
+                              <!-- Olive trees and kg/trees average -->
+                              <ion-col size="6" size-md="4" class="detailCell">
+                                <span class="detailLabel">Olivos</span>
+                                <span class="detailValue">
+                                  @if (oliveTicket.oliveTrees) {
+                                    {{ oliveTicket.oliveTrees }}
+                                    <small class="detailSub">
+                                      ({{ (oliveTicket.kilograms / oliveTicket.oliveTrees) | number:'1.1-1' }} kg/olivo)
+                                    </small>
+                                  } @else {
+                                    —
+                                  }
+                                </span>
+                              </ion-col>
+
+                              <!-- Total oil -->
+                              <ion-col size="6" size-md="4" class="detailCell">
+                                <span class="detailLabel">Aceite total</span>
+                                <span class="detailValue">
+                                  {{ oliveTicket.totalOil ? (oliveTicket.totalOil + ' kg') : '—' }}
+                                </span>
+                              </ion-col>
+
+                              <!-- Acidity -->
+                              <ion-col size="6" size-md="4" class="detailCell">
+                                <span class="detailLabel">Acidez</span>
+                                <span class="detailValue">
+                                  {{ oliveTicket.acidityPercentage ? (oliveTicket.acidityPercentage + ' %') : '—' }}
+                                </span>
+                              </ion-col>
+
+                              <!-- Grease -->
+                              <ion-col size="6" size-md="4" class="detailCell">
+                                <span class="detailLabel">Grasa s/seco</span>
+                                <span class="detailValue">
+                                  {{ oliveTicket.grease ? (oliveTicket.grease + ' %') : '—' }}
+                                </span>
+                              </ion-col>
+                            </ion-row>
+                          </ion-grid>
+
+                          <!-- Description -->
+                          @if (oliveTicket.description) {
+                            <div class="detailDescription">
+                              <ion-icon name="location-outline" color="primary"></ion-icon>
+                              <span>{{ oliveTicket.description }}</span>
+                            </div>
+                          }
+                        </div>
                       </ion-accordion>
                     
                     </ion-row>
@@ -295,7 +358,7 @@
               }
             </ion-accordion-group>
           
-            <!-- TOTALES -->
+            <!-- TOTALS -->
             <ion-item color="secondary" class="grid-item total-row">
               <ion-grid>
                 <ion-row class="ion-align-items-center">
