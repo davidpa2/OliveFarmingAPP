@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { IonAccordionGroup } from '@ionic/angular';
 import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto } from 'src/app/services/api/models';
 import { CoreProvider } from 'src/app/services/core';
 
@@ -34,6 +35,8 @@ export class OliveTicketsPage implements OnInit {
 
   ticketForm: FormGroup;
 
+  @ViewChild('accordionGroup', { static: false }) accordionGroup!: IonAccordionGroup;
+
   chart: any;
   ctx: any;
   @ViewChild('RainChart') rainChart!: ElementRef;
@@ -56,7 +59,7 @@ export class OliveTicketsPage implements OnInit {
       date: [new Date().toISOString(), Validators.required],
       kilograms: [null as number | null, [Validators.required, Validators.min(1)]],
       product: [null as string | null, Validators.required],
-      state: ['Árbol', Validators.required],
+      state: ['Árbol (vuelo)', Validators.required],
       efficiency: [null as number | null, [Validators.min(0), Validators.max(100)]],
       totalOil: [null as number | null, [Validators.min(0)]],
       acidityPercentage: [null as number | null, [Validators.min(0), Validators.max(100)]],
@@ -316,5 +319,29 @@ export class OliveTicketsPage implements OnInit {
       },
       (err: any) => console.error(err)
     );
+  }
+
+  toggleAccordionGroup(expand: boolean) {
+    document.querySelector('ion-content')?.scrollToTop(400);
+
+    if (expand) {
+      let i = 1;
+      var array: string[] = []
+
+      this.oliveTicketSeasons[this.selectedTab].forEach(group => {
+        array.push(i + "");
+        i++;
+      });
+
+      this.accordionGroup.value = array;
+    } else {
+      this.accordionGroup.value = [];
+    }
+  }
+
+  allExpanded = false;
+  toggleAllAccordions() {
+    this.allExpanded = !this.allExpanded;
+    this.toggleAccordionGroup(this.allExpanded);
   }
 }
