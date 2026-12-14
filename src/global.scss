@@ -30,6 +30,22 @@ h1 {
     margin-left: 25px;
 }
 
+ion-accordion-group {
+    ion-accordion {
+        width: 100%;
+
+        .ion-accordion-toggle-icon {
+            margin-right: 8px;
+            margin-left: -4px;
+        }
+
+        ion-item[slot="header"] {
+            --padding-end: 0;
+            --inner-padding-end: 2px;
+        }
+    }
+}
+
 // Form
 .form-card {
     border-top: 4px solid var(--ion-color-primary);
@@ -63,7 +79,7 @@ h1 {
         font-size: 0.95rem;
         font-weight: bold;
         min-height: 40px;
-        padding: 0 16px;
+        padding: 0 7px;
     }
 
     .liters-badge {

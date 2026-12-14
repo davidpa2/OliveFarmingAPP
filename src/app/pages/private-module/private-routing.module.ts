@@ -16,7 +16,12 @@ const routes: Routes = [
   {
     path: 'profile',
     loadChildren: () => import('./pages/profile/profile.module').then( m => m.ProfilePageModule), canActivate: [AuthServiceGuard]
+  },
+  {
+    path: 'olive-tickets',
+    loadChildren: () => import('./pages/olive-tickets/olive-tickets.module').then( m => m.OliveTicketsPageModule), canActivate: [AuthServiceGuard]
   }
+
 
 
 ]

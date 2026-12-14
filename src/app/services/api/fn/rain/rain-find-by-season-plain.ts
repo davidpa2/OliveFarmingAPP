@@ -9,18 +9,18 @@ import { RequestBuilder } from '../../request-builder';
 
 import { RainLog } from '../../models/rain-log';
 
-export interface FindBySeason$Json$Params {
+export interface RainFindBySeason$Plain$Params {
   seasonName?: string;
 }
 
-export function findBySeason$Json(http: HttpClient, rootUrl: string, params?: FindBySeason$Json$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<RainLog>>> {
-  const rb = new RequestBuilder(rootUrl, findBySeason$Json.PATH, 'get');
+export function rainFindBySeason$Plain(http: HttpClient, rootUrl: string, params?: RainFindBySeason$Plain$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<RainLog>>> {
+  const rb = new RequestBuilder(rootUrl, rainFindBySeason$Plain.PATH, 'get');
   if (params) {
     rb.query('seasonName', params.seasonName, {});
   }
 
   return http.request(
-    rb.build({ responseType: 'json', accept: 'text/json', context })
+    rb.build({ responseType: 'text', accept: 'text/plain', context })
   ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
@@ -29,4 +29,4 @@ export function findBySeason$Json(http: HttpClient, rootUrl: string, params?: Fi
   );
 }
 
-findBySeason$Json.PATH = '/api/Rain/season';
+rainFindBySeason$Plain.PATH = '/api/Rain/season';

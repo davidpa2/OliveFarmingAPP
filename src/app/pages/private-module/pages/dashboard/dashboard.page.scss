@@ -145,9 +145,28 @@
     }
 }
 
+.oliveTicketCard {
+    background-image: url("/assets/OliveTicketsGif.gif");
+    background: linear-gradient(135deg, #00c210, #808000);
+    background-size: cover;
+    background-position: center;
 
-// ANIMACIONES
+    .cardOverlay {
+        background: linear-gradient(to bottom, rgba(56, 142, 60, 0.5), rgba(27, 94, 32, 0.95));
+    }
 
+    .headerFlex .cardIcon,
+    .statsGlassbox .litersHighlight .unit {
+        color: #c8e6c9;
+    }
+
+    .actionBtn {
+        --color: rgba(27, 94, 32, 0.9);
+    }
+}
+
+
+// ANIMATIONS
 .animationSlideDown {
     animation: slideInDown 0.5s ease-out;
 }

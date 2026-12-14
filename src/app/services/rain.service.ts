@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { CoreProvider } from './core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from './api/api-configuration';
-import { deleteRainLog$Json, DeleteRainLog$Json$Params, editRainLog$Json, findBySeason$Json, FindBySeason$Json$Params, newRainLog$Json, seasonLiters$Json, SeasonLiters$Json$Params } from './api/functions';
+import { deleteRainLog$Json, DeleteRainLog$Json$Params, editRainLog$Json, rainFindBySeason$Json, RainFindBySeason$Json$Params, newRainLog$Json, seasonLiters$Json, SeasonLiters$Json$Params } from './api/functions';
 import { EditRainLogDto, RainLog, RainLogCreateDto, SeasonLitersDto } from './api/models';
 
 @Injectable({
@@ -107,7 +107,7 @@ export class RainService {
   }
 
   public findBySeason(
-    data: FindBySeason$Json$Params,
+    data: RainFindBySeason$Json$Params,
     cbSuccess: (rainLogs: RainLog[]) => void,
     cbErr: Function
   ) {
@@ -121,7 +121,7 @@ export class RainService {
       }
     };
 
-    findBySeason$Json(this.http, this.apiConfig.rootUrl, data).subscribe({
+    rainFindBySeason$Json(this.http, this.apiConfig.rootUrl, data).subscribe({
       next: res => {
         if (res) {
           if (cbSuccess) cbSuccess(res.body);
