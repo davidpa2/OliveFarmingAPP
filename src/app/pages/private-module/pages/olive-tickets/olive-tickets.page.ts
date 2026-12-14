@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { IonAccordionGroup } from '@ionic/angular';
+import { IonAccordionGroup, IonContent } from '@ionic/angular';
 import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto } from 'src/app/services/api/models';
 import { CoreProvider } from 'src/app/services/core';
 
@@ -19,6 +19,9 @@ export interface SeasonsTotalKilograms {
   standalone: false
 })
 export class OliveTicketsPage implements OnInit {
+  @ViewChildren(IonContent) contents!: QueryList<IonContent>;
+  content!: IonContent;
+  
   formMode: 'hidden' | 'insert' | 'edit' = 'hidden';
   selectedTab = '';
   editingOliveTicket: OliveTicket | null = null;
@@ -148,7 +151,7 @@ export class OliveTicketsPage implements OnInit {
       grease: Number(raw.grease) || 0,
       oliveTrees: Number(raw.oliveTrees) || 0,
       variety: raw.variety || 'Picual',
-      description: raw.description?.trim() || null
+      description: raw.description.toString().trim() || null
     };
 
     // Asegúrate de renombrar saveRainLog -> saveOliveTicket en OliveTicketService
@@ -192,7 +195,7 @@ export class OliveTicketsPage implements OnInit {
       description: ticketToEdit.description || '',
     });
 
-    document.querySelector('ion-content')?.scrollToTop(400);
+    this.scrollToTop();
   }
 
   editOliveTicket() {
@@ -213,7 +216,7 @@ export class OliveTicketsPage implements OnInit {
       grease: Number(raw.grease) || 0,
       oliveTrees: Number(raw.oliveTrees) || 0,
       variety: raw.variety || 'Picual',
-      description: raw.description?.trim() || null
+      description: raw.description.toString().trim() || null
     };
 
     this.core.oliveTicket.editOliveTicket(
@@ -328,7 +331,7 @@ export class OliveTicketsPage implements OnInit {
   }
 
   toggleAccordionGroup(expand: boolean) {
-    document.querySelector('ion-content')?.scrollToTop(400);
+    this.scrollToTop();
 
     if (expand) {
       let i = 1;
@@ -349,5 +352,9 @@ export class OliveTicketsPage implements OnInit {
   toggleAllAccordions() {
     this.allExpanded = !this.allExpanded;
     this.toggleAccordionGroup(this.allExpanded);
+  }
+
+  scrollToTop() {
+    this.content.scrollToTop(500);
   }
 }
