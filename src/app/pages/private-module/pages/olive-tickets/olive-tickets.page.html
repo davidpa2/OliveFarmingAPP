@@ -121,16 +121,16 @@
               <!-- Kilograms and olive trees cuantity -->
               <ion-row class="">
                 <ion-col size="6">
-                  <ion-input type="number" formControlName="kilograms" (ionInput)="calculateTotalOil()"
-                    label="Kilos (kg)" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
-                    <ion-icon slot="end" name="scale-outline" color="primary"></ion-icon>
+                  <ion-input type="number" formControlName="oliveTrees"
+                    label="Olivos" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
+                    <ion-icon slot="end" name="leaf-outline" color="primary"></ion-icon>
                   </ion-input>
                 </ion-col>
 
                 <ion-col size="6">
-                  <ion-input type="number" formControlName="oliveTrees"
-                    label="Olivos" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
-                    <ion-icon slot="end" name="leaf-outline" color="primary"></ion-icon>
+                  <ion-input type="number" formControlName="kilograms" (ionInput)="calculateTotalOil()"
+                    label="Kilos (kg)" labelPlacement="floating" placeholder="0" fill="outline" shape="round">
+                    <ion-icon slot="end" name="scale-outline" color="primary"></ion-icon>
                   </ion-input>
                 </ion-col>
               </ion-row>
@@ -367,18 +367,35 @@
           
             <!-- TOTALS -->
             <ion-item color="secondary" class="grid-item total-row">
-              <ion-grid>
-                <ion-row class="ion-align-items-center">
-                  <ion-col [size]="!isOlderSeason ? 5 : 6">
-                    <strong>Total Temporada:</strong>
-                  </ion-col>
-                  <ion-col [size]="!isOlderSeason ? 4 : 6" class="ion-text-center">
-                    <strong>{{seasonsTotalKilograms[selectedTab]}} kg</strong>
+              <ion-grid class="ion-no-padding">
+                <ion-row class="ion-align-items-center ion-padding-horizontal">
+                  
+                  <!-- Ticket count -->
+                  <ion-col size="6">
+                    <div style="line-height: 1.2;">
+                      <strong>Total</strong>
+                      <div style="font-size: 0.78rem; opacity: 0.85;">
+                        {{ oliveTicketSeasons[selectedTab].length }}
+                        {{ oliveTicketSeasons[selectedTab].length === 1 ? 'vale' : 'vales' }}
+                      </div>
+                    </div>
                   </ion-col>
 
-                  @if (!isOlderSeason) {
-                    <ion-col size="3"></ion-col>
-                  }
+                  <!-- Total kilograms -->
+                  <ion-col size="3" class="ion-text-center">
+                    <div style="line-height: 1.2;">
+                      <strong>{{ seasonsTotalKilograms[selectedTab] }} kg</strong>
+                    </div>
+                  </ion-col>
+
+                  <!-- Total Olive Trees -->
+                  <ion-col size="3" class="ion-text-end">
+                    <div style="line-height: 1.2;">
+                      <strong>{{ getTotalOliveTrees(selectedTab) }}</strong>
+                      <div style="font-size: 0.75rem; opacity: 0.85;">olivos</div>
+                    </div>
+                  </ion-col>
+
                 </ion-row>
               </ion-grid>
             </ion-item>

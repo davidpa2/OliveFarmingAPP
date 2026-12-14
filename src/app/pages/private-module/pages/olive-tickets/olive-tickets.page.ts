@@ -321,6 +321,12 @@ export class OliveTicketsPage implements OnInit {
     );
   }
 
+  getTotalOliveTrees(season: string): number {
+    const tickets = this.oliveTicketSeasons[season];
+    if (!tickets?.length) return 0;
+    return tickets.reduce((sum, t) => sum + (t.oliveTrees || 0), 0);
+  }
+
   toggleAccordionGroup(expand: boolean) {
     document.querySelector('ion-content')?.scrollToTop(400);
 

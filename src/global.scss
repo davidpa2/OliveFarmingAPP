@@ -30,11 +30,18 @@ h1 {
     margin-left: 25px;
 }
 
-ion-accordion-group{
+ion-accordion-group {
     ion-accordion {
+        width: 100%;
+
         .ion-accordion-toggle-icon {
-            margin-right: 10px;
-            margin-left: -5px;
+            margin-right: 8px;
+            margin-left: -4px;
+        }
+
+        ion-item[slot="header"] {
+            --padding-end: 0;
+            --inner-padding-end: 2px;
         }
     }
 }
