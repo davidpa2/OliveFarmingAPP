@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { IonAccordionGroup, IonContent } from '@ionic/angular';
 import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto } from 'src/app/services/api/models';
@@ -18,7 +18,7 @@ export interface SeasonsTotalKilograms {
   styleUrls: ['./olive-tickets.page.scss'],
   standalone: false
 })
-export class OliveTicketsPage implements OnInit {
+export class OliveTicketsPage implements OnInit, AfterViewInit {
   @ViewChildren(IonContent) contents!: QueryList<IonContent>;
   content!: IonContent;
   
@@ -78,6 +78,10 @@ export class OliveTicketsPage implements OnInit {
     this.selectedTab = this.core.season.currentSeason;
 
     this.updateSeason(this.selectedTab, false);
+  }
+
+  ngAfterViewInit() {
+    this.content = this.contents.last;
   }
 
   openInsertForm() {
