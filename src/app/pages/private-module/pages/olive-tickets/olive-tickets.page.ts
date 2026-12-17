@@ -1,9 +1,10 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { IonAccordionGroup, IonContent } from '@ionic/angular';
 import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto } from 'src/app/services/api/models';
 import { CoreProvider } from 'src/app/services/core';
+import { SeasonSummaryDto } from 'src/app/services/api/models';
 
 export interface OliveTicketsSeasons {
   [season: string]: OliveTicket[];
@@ -18,10 +19,10 @@ export interface SeasonsTotalKilograms {
   styleUrls: ['./olive-tickets.page.scss'],
   standalone: false
 })
-export class OliveTicketsPage implements OnInit {
+export class OliveTicketsPage implements OnInit, AfterViewInit {
   @ViewChildren(IonContent) contents!: QueryList<IonContent>;
   content!: IonContent;
-  
+
   formMode: 'hidden' | 'insert' | 'edit' = 'hidden';
   selectedTab = '';
   editingOliveTicket: OliveTicket | null = null;
@@ -40,15 +41,14 @@ export class OliveTicketsPage implements OnInit {
 
   @ViewChild('accordionGroup', { static: false }) accordionGroup!: IonAccordionGroup;
 
-  chart: any;
-  ctx: any;
-  @ViewChild('RainChart') rainChart!: ElementRef;
+  seasonsSummary: SeasonSummaryDto[] = [];
 
   readonly productOptions: string[] = [
     'IGC Octubre',
     'IGC Noviembre',
     'IGC Diciembre',
-    'IGC Enero'
+    'IGC Enero',
+    'IGC Suelo'
   ];
   readonly varietyOptions: string[] = ['Picual', 'Picuda'];
 
@@ -71,6 +71,7 @@ export class OliveTicketsPage implements OnInit {
       variety: ['Picual', Validators.required],
       description: ['']
     });
+
   }
 
   ngOnInit() {
@@ -78,6 +79,12 @@ export class OliveTicketsPage implements OnInit {
     this.selectedTab = this.core.season.currentSeason;
 
     this.updateSeason(this.selectedTab, false);
+
+    this.loadSeasonsSummary();
+  }
+
+  ngAfterViewInit() {
+    this.content = this.contents.last;
   }
 
   openInsertForm() {
@@ -103,7 +110,7 @@ export class OliveTicketsPage implements OnInit {
     });
   }
 
-  // Autocalcula el aceite total cuando cambian kilos o rendimiento
+  // Recalculate totalOil when kilograms or efficiency changes, 
   calculateTotalOil() {
     const kg = Number(this.ticketForm.get('kilograms')?.value);
     const eff = Number(this.ticketForm.get('efficiency')?.value);
@@ -154,7 +161,6 @@ export class OliveTicketsPage implements OnInit {
       description: raw.description.toString().trim() || null
     };
 
-    // Asegúrate de renombrar saveRainLog -> saveOliveTicket en OliveTicketService
     this.core.oliveTicket.saveOliveTicket(
       dto,
       () => {
@@ -162,6 +168,8 @@ export class OliveTicketsPage implements OnInit {
         this.updateSeason(this.selectedTab, true);
         this.resetForm();
         this.formMode = 'hidden';
+
+        this.loadSeasonsSummary()
       },
       (err: any) => {
         console.error(err);
@@ -226,6 +234,8 @@ export class OliveTicketsPage implements OnInit {
         this.resetForm();
         this.editingOliveTicket = null;
         this.formMode = 'hidden';
+
+        this.loadSeasonsSummary()
       },
       (err: any) => {
         console.error(err);
@@ -250,6 +260,8 @@ export class OliveTicketsPage implements OnInit {
               () => {
                 this.previousOliveTickets = this.oliveTicketSeasons[this.selectedTab];
                 this.updateSeason(this.selectedTab, false, true);
+
+                this.loadSeasonsSummary()
               },
               (err: any) => console.error(err)
             );
@@ -274,14 +286,17 @@ export class OliveTicketsPage implements OnInit {
         if (res.length) {
           if (deleting) {
             document.getElementById(`${this.deleteLogPosition}`)?.classList.add('disappearTr');
+
             setTimeout(() => {
               this.oliveTicketSeasons[season] = res;
               this.deleteLogPosition = null;
             }, 2000);
+
           } else {
             if (animation) {
               this.newLogPosition = this.core.findNewIndex(res, this.previousOliveTickets);
             }
+
             this.oliveTicketSeasons[season] = res;
           }
         } else {
@@ -300,6 +315,7 @@ export class OliveTicketsPage implements OnInit {
           console.error(err);
           this.core.errorToast(null, 'Ha habido un problema al obtener los vales de la temporada ' + season, 5000);
         }
+
         this.isLoading = false;
       }
     );
@@ -357,4 +373,15 @@ export class OliveTicketsPage implements OnInit {
   scrollToTop() {
     this.content.scrollToTop(500);
   }
+
+  loadSeasonsSummary() {
+    this.core.oliveTicket.seasonsSummary(
+      {  },
+      (res: SeasonSummaryDto[]) => {
+        this.seasonsSummary = res;
+      },
+      (err: any) => console.error(err)
+    );
+  }
+
 }

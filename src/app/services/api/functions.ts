@@ -55,6 +55,10 @@ export type { SeasonKilograms$Plain$Params as SeasonKilograms$Plain$Params } fro
 export { seasonKilograms$Plain as seasonKilograms$Plain } from './fn/olive-ticket/season-kilograms-plain';
 export type { SeasonKilograms$Json$Params as SeasonKilograms$Json$Params } from './fn/olive-ticket/season-kilograms-json';
 export { seasonKilograms$Json as seasonKilograms$Json } from './fn/olive-ticket/season-kilograms-json';
+export type { OliveTicketSeasonsSummary$Plain$Params as OliveTicketSeasonsSummary$Plain$Params } from './fn/olive-ticket/olive-ticket-seasons-summary-plain';
+export { oliveTicketSeasonsSummary$Plain as oliveTicketSeasonsSummary$Plain } from './fn/olive-ticket/olive-ticket-seasons-summary-plain';
+export type { OliveTicketSeasonsSummary$Json$Params as OliveTicketSeasonsSummary$Json$Params } from './fn/olive-ticket/olive-ticket-seasons-summary-json';
+export { oliveTicketSeasonsSummary$Json as oliveTicketSeasonsSummary$Json } from './fn/olive-ticket/olive-ticket-seasons-summary-json';
 export type { ApiPingGet$Params as ApiPingGet$Params } from './fn/ping/api-ping-get';
 export { apiPingGet as apiPingGet } from './fn/ping/api-ping-get';
 export type { RainFindBySeason$Plain$Params as RainFindBySeason$Plain$Params } from './fn/rain/rain-find-by-season-plain';

@@ -2,8 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { CoreProvider } from './core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from './api/api-configuration';
-import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto } from './api/models';
-import { deleteOliveTicket$Json, DeleteOliveTicket$Json$Params, editOliveTicket$Json, newOliveTicket$Json, oliveTicketFindBySeason$Json, OliveTicketFindBySeason$Json$Params, seasonKilograms$Json, SeasonKilograms$Json$Params } from './api/functions';
+import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto, SeasonSummaryDto } from './api/models';
+import { deleteOliveTicket$Json, DeleteOliveTicket$Json$Params, editOliveTicket$Json, newOliveTicket$Json, oliveTicketFindBySeason$Json, OliveTicketFindBySeason$Json$Params, oliveTicketSeasonsSummary$Json, OliveTicketSeasonsSummary$Json$Params, seasonKilograms$Json, SeasonKilograms$Json$Params } from './api/functions';
 
 @Injectable({
   providedIn: 'root'
@@ -149,6 +149,33 @@ export class OliveTicketService {
     };
 
     seasonKilograms$Json(this.http, this.apiConfig.rootUrl, data).subscribe({
+      next: res => {
+        if (res) {
+          if (cbSuccess) cbSuccess(res.body);
+        }
+      },
+      error: err => {
+        handleErr(err);
+      }
+    })
+  }
+
+  public seasonsSummary(
+    data: OliveTicketSeasonsSummary$Json$Params,
+    cbSuccess: (oliveTickets: SeasonSummaryDto[]) => void,
+    cbErr: Function
+  ) {
+
+    const handleErr = (err: any) => {
+      if (cbErr) {
+        cbErr(err);
+      } else {
+        this.core.errorToast();
+        console.error('Error in FindBySeason request', err);
+      }
+    };
+
+    oliveTicketSeasonsSummary$Json(this.http, this.apiConfig.rootUrl, data).subscribe({
       next: res => {
         if (res) {
           if (cbSuccess) cbSuccess(res.body);

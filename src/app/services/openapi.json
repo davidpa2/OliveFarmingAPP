@@ -637,6 +637,45 @@
         }
       }
     },
+    "/api/OliveTicket/seasonsSummary": {
+      "get": {
+        "tags": [
+          "OliveTicket"
+        ],
+        "operationId": "OliveTicketSeasonsSummary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeasonSummaryDTO"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeasonSummaryDTO"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeasonSummaryDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Ping": {
       "get": {
         "tags": [
@@ -1559,6 +1598,24 @@
         "type": "object",
         "properties": {
           "liters": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeasonSummaryDTO": {
+        "type": "object",
+        "properties": {
+          "seasonName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalKilograms": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalOil": {
             "type": "number",
             "format": "double"
           }

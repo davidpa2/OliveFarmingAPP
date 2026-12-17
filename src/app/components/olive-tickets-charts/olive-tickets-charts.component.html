@@ -1,0 +1,14 @@
+<ion-card class="chart-card ion-margin-top ion-padding animation-fade-in">
+  <ion-segment [value]="selectedChart()" mode="ios" (ionChange)="onChartTabChange($event)" class="ion-margin-bottom">
+    <ion-segment-button value="efficiency">
+      <ion-label>Rendimiento</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="history">
+      <ion-label>Kilos / Año</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="chart-wrapper">
+    <canvas #ticketsChart></canvas>
+  </div>
+</ion-card>
