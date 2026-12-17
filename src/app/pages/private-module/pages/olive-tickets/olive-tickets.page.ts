@@ -1,10 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { IonAccordionGroup, IonContent } from '@ionic/angular';
 import { EditOliveTicketDto, OliveTicket, OliveTicketCreateDto, SeasonKilogramsDto } from 'src/app/services/api/models';
 import { CoreProvider } from 'src/app/services/core';
-import { Chart, registerables } from 'chart.js';
 import { SeasonSummaryDto } from 'src/app/services/api/models';
 
 export interface OliveTicketsSeasons {
@@ -42,11 +41,7 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
 
   @ViewChild('accordionGroup', { static: false }) accordionGroup!: IonAccordionGroup;
 
-  selectedChart: 'efficiency' | 'history' | 'product' = 'efficiency';
   seasonsSummary: SeasonSummaryDto[] = [];
-  chart: Chart | null = null;
-
-  @ViewChild('ticketsChart') ticketsChart!: ElementRef<HTMLCanvasElement>;
 
   readonly productOptions: string[] = [
     'IGC Octubre',
@@ -77,7 +72,6 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
       description: ['']
     });
 
-    Chart.register(...registerables);
   }
 
   ngOnInit() {
@@ -143,8 +137,6 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
 
     if (!this.oliveTicketSeasons[season]) {
       this.updateSeason(season, false);
-    } else {
-      this.renderActiveChart()
     }
 
     this.formMode = 'hidden';
@@ -313,8 +305,6 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
 
         this.updateSeasonKilograms();
         this.isLoading = false;
-
-        this.renderActiveChart();
       },
       (err: any) => {
         if (err.status === 404) {
@@ -327,7 +317,6 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
         }
 
         this.isLoading = false;
-        this.renderActiveChart();
       }
     );
   }
@@ -390,102 +379,9 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
       {  },
       (res: SeasonSummaryDto[]) => {
         this.seasonsSummary = res;
-        if (this.selectedChart === 'history') {
-          this.renderActiveChart();
-        }
       },
       (err: any) => console.error(err)
     );
   }
 
-  onChartTabChange(event: any) {
-    this.selectedChart = event.detail.value;
-    this.renderActiveChart();
-  }
-
-  renderActiveChart() {
-    setTimeout(() => {
-      if (!this.ticketsChart?.nativeElement) return;
-
-      if (this.chart) {
-        this.chart.destroy();
-        this.chart = null;
-      }
-
-      const ctx = this.ticketsChart.nativeElement.getContext('2d');
-      if (!ctx) return;
-
-      if (this.selectedChart === 'efficiency') {
-        this.buildEfficiencyChart(ctx);
-      } else if (this.selectedChart === 'history') {
-        this.buildHistoryChart(ctx);
-      }
-    }, 0);
-  }
-
-  private buildEfficiencyChart(ctx: CanvasRenderingContext2D) {
-    const tickets = [...(this.oliveTicketSeasons[this.selectedTab] || [])]
-      .filter(t => (t.efficiency ?? 0) > 0)
-      .sort((a, b) => new Date(a.date!).getTime() - new Date(b.date!).getTime());
-
-    const labels = tickets.map(t => this.datePipe.transform(t.date, 'dd/MM') || '');
-    const data = tickets.map(t => t.efficiency || 0);
-
-    this.chart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [{
-          label: `Rendimiento (%) ${this.selectedTab}`,
-          data,
-          borderColor: '#16c60c',
-          backgroundColor: 'rgba(22, 198, 12, 0.18)',
-          pointBackgroundColor: '#16c60c',
-          tension: 0.3,
-          fill: true
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
-        scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          y: { ticks: { color: '#bdbdbd', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.08)' } }
-        }
-      }
-    });
-  }
-
-  private buildHistoryChart(ctx: CanvasRenderingContext2D) {
-    const labels = this.seasonsSummary.map(s => s.seasonName || '');
-    const kilos = this.seasonsSummary.map(s => s.totalKilograms || 0);
-
-    // Hilight current season
-    const colors = labels.map(name =>
-      name === this.selectedTab ? '#16c60c' : 'rgba(154, 160, 0, 0.65)'
-    );
-
-    this.chart = new Chart(ctx, {
-      type: 'bar',
-      data: {
-        labels,
-        datasets: [{
-          label: 'Kilos totales por campaña',
-          data: kilos,
-          backgroundColor: colors,
-          borderRadius: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
-        scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { display: false } },
-          y: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.08)' } }
-        }
-      }
-    });
-  }
 }
