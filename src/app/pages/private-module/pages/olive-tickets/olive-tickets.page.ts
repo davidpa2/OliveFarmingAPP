@@ -140,6 +140,9 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
     }
 
     this.formMode = 'hidden';
+
+    this.allExpanded = false;
+    this.toggleAccordionGroup(false);
   }
 
   saveOliveTicket() {
@@ -350,15 +353,13 @@ export class OliveTicketsPage implements OnInit, AfterViewInit {
     this.scrollToTop();
 
     if (expand) {
-      let i = 1;
       var array: string[] = []
 
       this.oliveTicketSeasons[this.selectedTab].forEach(group => {
-        array.push(i + "");
-        i++;
+        array.push(group.id + "");
       });
 
-      this.accordionGroup.value = array;
+      this.accordionGroup.value = array;      
     } else {
       this.accordionGroup.value = [];
     }
