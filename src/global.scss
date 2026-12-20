@@ -30,6 +30,12 @@ h1 {
     margin-left: 25px;
 }
 
+.page-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
 ion-accordion-group {
     ion-accordion {
         width: 100%;
