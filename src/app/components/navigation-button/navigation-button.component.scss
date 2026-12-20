@@ -1,0 +1,12 @@
+#navigationButton {
+    display: flex;
+    align-items: center;
+    margin: 10px 0 0 10px;
+    color: lightgray;
+    font-size: 17px;
+    cursor: pointer;
+
+    ion-icon {
+        margin-right: 5px;
+    }
+}
