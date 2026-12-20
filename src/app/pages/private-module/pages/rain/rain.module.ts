@@ -5,6 +5,7 @@ import { RainPage } from './rain.page';
 import { IonicModule } from '@ionic/angular';
 import { ComponentsModule } from 'src/app/components/components.module';
 import { FormsModule } from '@angular/forms';
+import { NavigationButtonComponent } from 'src/app/components/navigation-button/navigation-button.component';
 
 
 
@@ -15,7 +16,8 @@ import { FormsModule } from '@angular/forms';
     IonicModule,
     RainRoutingModule,
     ComponentsModule,
-    FormsModule
-  ]
+    FormsModule,
+    NavigationButtonComponent
+]
 })
 export class RainModule { }

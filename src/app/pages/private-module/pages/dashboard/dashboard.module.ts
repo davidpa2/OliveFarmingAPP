@@ -4,6 +4,7 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 import { ComponentsModule } from 'src/app/components/components.module';
 import { IonicModule } from '@ionic/angular';
 import { DashboardPage } from './dashboard.page';
+import { NavigationButtonComponent } from 'src/app/components/navigation-button/navigation-button.component';
 
 
 
@@ -13,7 +14,8 @@ import { DashboardPage } from './dashboard.page';
     CommonModule,
     IonicModule,
     DashboardRoutingModule,
-    ComponentsModule
-  ]
+    ComponentsModule,
+    NavigationButtonComponent
+]
 })
 export class DashboardModule { }
