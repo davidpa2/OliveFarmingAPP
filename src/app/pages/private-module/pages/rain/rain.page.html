@@ -123,7 +123,7 @@
                 </ion-input>
                 <ion-popover trigger="datePopover" alignment="center">
                   <ng-template>
-                    <ion-datetime (ionChange)="changeDate($event)" presentation="date"></ion-datetime>
+                    <ion-datetime [value]="rainDate" (ionChange)="changeDate($event)" presentation="date"></ion-datetime>
                   </ng-template>
                 </ion-popover>
               </ion-col>
