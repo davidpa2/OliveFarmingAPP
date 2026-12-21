@@ -5,19 +5,21 @@
 }
 
 .dashboardHeader {
-    padding: 1rem 0.5rem;
+    // padding: 1rem 0.5rem;
 
     .mainTitle {
         font-weight: 800;
         color: var(--ion-color-primary);
         font-size: 2rem;
         margin-bottom: 0.2rem;
+        margin-left: 8px;
     }
 
     .subtitle {
         color: var(--ion-color-medium);
         font-size: 1.1rem;
         margin-top: 0;
+        margin-left: 10px;
     }
 }
 
