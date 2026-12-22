@@ -1,3 +1,36 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-split-pane contentId="main-content" when="lg">
+
+    <ion-menu menuId="main-menu" contentId="main-content" type="overlay" [disabled]="!core.isLoggedIn">
+      <ion-header class="ion-no-border">
+        <div class="menu-header">
+          <img src="assets/icon/favicon.png" alt="Olive Farming" class="menu-logo" />
+          <div class="menu-brand">
+            <h2>Olive Farming</h2>
+            <span>Gestión del olivar</span>
+          </div>
+        </div>
+      </ion-header>
+
+      <!-- Navigation list -->
+      <ion-content color="light">
+        <ion-list lines="none" class="menu-list">
+          @for (p of appPages; track p.url) {
+          <ion-menu-toggle autoHide="false">
+            <ion-item [routerLink]="p.url" routerDirection="root" routerLinkActive="selected" detail="false"
+              class="menu-item">
+              <ion-icon slot="start" [name]="p.icon"></ion-icon>
+              <ion-label>{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          }
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <div class="ion-page" id="main-content">
+      <ion-router-outlet></ion-router-outlet>
+    </div>
+
+  </ion-split-pane>
 </ion-app>

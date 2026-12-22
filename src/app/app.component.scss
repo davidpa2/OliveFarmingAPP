@@ -1,0 +1,60 @@
+ion-menu {
+    --width: 270px;
+}
+
+.menu-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 60px 16px 20px 16px;
+    background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-secondary) 100%);
+    color: #ffffff;
+
+    .menu-logo {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    .menu-brand {
+        h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        span {
+            font-size: 0.78rem;
+            opacity: 0.85;
+        }
+    }
+}
+
+.menu-list {
+    padding: 12px 10px;
+    background: transparent;
+}
+
+.menu-item {
+    --background: transparent;
+    --border-radius: 10px;
+    margin-bottom: 4px;
+    font-weight: 500;
+
+    ion-icon {
+        color: var(--ion-color-medium);
+        margin-inline-end: 14px;
+    }
+
+    &.selected {
+        --background: rgba(var(--ion-color-primary-rgb), 0.16);
+        --color: var(--ion-color-primary);
+        font-weight: 700;
+
+        ion-icon {
+            color: var(--ion-color-primary);
+        }
+    }
+}
