@@ -64,21 +64,23 @@ export class AuthService {
         () => {
           if (!this.initedData) this.initedData = true;
         },
-        () => {
+        (err) => {
           if (!this.initedData) this.initedData = true;
-          this.data = { user: null, token: null };
-          environment.authToken = '';
-          this.updateStorage();
 
-          this.core.navigate("/auth/login");
+          if (err?.status === 401) {
+            this.data = { user: null, token: null };
+            environment.authToken = '';
+            this.updateStorage();
 
-          this.core.errorToast(
-            undefined, 'Su sesión anterior ha sido cerrada por seguridad', 15000
-          );
+            this.core.navigate('/auth/login');
+            this.core.errorToast(
+              undefined, 'Su sesión anterior ha sido cerrada por seguridad', 15000
+            );
+          } else {
+            console.error('Error al validar sesión:', err);
+          }
         }
       );
-    } else {
-      if (!this.initedData) this.initedData = true;
     }
   }
 
