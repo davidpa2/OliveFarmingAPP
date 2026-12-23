@@ -2,6 +2,8 @@
 
 <ion-content color="light">
 
+  <div class="page-container">
+
   @if (isLoading) {
   <!-- Skeleton Form Button -->
   <div class="ion-text-center ion-margin-bottom ion-margin-top animation-fade-in">
@@ -61,7 +63,8 @@
   </ion-card>
 
   } @else {
-  <div class="page-container">
+    
+    <app-navigation-button [text]="'Volver al Puesto de Mandos'"></app-navigation-button>
 
     <!-- Season selector -->
     <div class="season-selector ion-padding-horizontal ion-margin-top">
@@ -427,6 +430,6 @@
     </app-olive-tickets-charts>
     }
 
-  </div>
   }
+  </div>
 </ion-content>

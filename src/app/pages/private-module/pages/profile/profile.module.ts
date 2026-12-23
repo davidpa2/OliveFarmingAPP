@@ -8,6 +8,7 @@ import { ProfilePageRoutingModule } from './profile-routing.module';
 
 import { ProfilePage } from './profile.page';
 import { ComponentsModule } from 'src/app/components/components.module';
+import { NavigationButtonComponent } from 'src/app/components/navigation-button/navigation-button.component';
 
 @NgModule({
   imports: [
@@ -16,8 +17,9 @@ import { ComponentsModule } from 'src/app/components/components.module';
     IonicModule,
     ReactiveFormsModule,
     ComponentsModule,
-    ProfilePageRoutingModule
-  ],
+    ProfilePageRoutingModule,
+    NavigationButtonComponent
+],
   declarations: [ProfilePage]
 })
 export class ProfilePageModule {}

@@ -3,6 +3,8 @@
 <ion-content color="light">
   <div class="page-container">
 
+    <app-navigation-button [text]="'Volver'" route="back"></app-navigation-button>
+
     @if (isLoading()) {
       <!-- Skeleton account card -->
       <ion-card class="animation-fade-in ion-margin-top" style="border-radius: 12px;">

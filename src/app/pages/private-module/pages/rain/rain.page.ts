@@ -20,7 +20,7 @@ export interface SeasonsTotalLiters {
 export class RainPage implements OnInit {
   formMode: "hidden" | "insert" | "edit" = 'hidden';
   selectedTab = '';
-  rainDate = '';
+  rainDate = new Date().toISOString();
   liters!: number | null;
   editingRainLog: RainLog;
   //Properties to manage the animation of a new rain log
@@ -87,6 +87,7 @@ export class RainPage implements OnInit {
       this.liters = null;
       this.rainDate = '';
 
+      this.formMode = 'hidden';
     }, (err: any) => {
       console.log(err);
     });

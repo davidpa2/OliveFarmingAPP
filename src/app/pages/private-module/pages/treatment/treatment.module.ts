@@ -8,6 +8,7 @@ import { TreatmentPageRoutingModule } from './treatment-routing.module';
 
 import { TreatmentPage } from './treatment.page';
 import { ComponentsModule } from 'src/app/components/components.module';
+import { NavigationButtonComponent } from 'src/app/components/navigation-button/navigation-button.component';
 
 @NgModule({
   imports: [
@@ -16,8 +17,9 @@ import { ComponentsModule } from 'src/app/components/components.module';
     IonicModule,
     ReactiveFormsModule,
     ComponentsModule,
-    TreatmentPageRoutingModule
-  ],
+    TreatmentPageRoutingModule,
+    NavigationButtonComponent
+],
   declarations: [TreatmentPage]
 })
 export class TreatmentPagePageModule {}

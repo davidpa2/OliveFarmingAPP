@@ -12,18 +12,25 @@ import { BrowserModule } from '@angular/platform-browser';
 import { ComponentsModule } from './components/components.module';
 import { DatePipe } from '@angular/common';
 import { AuthServiceGuard } from './services/auth/auth.service.guard';
+import { ApiConfiguration } from './services/api/api-configuration';
 
 @NgModule({ declarations: [AppComponent],
-    bootstrap: [AppComponent], imports: [BrowserModule,
+    bootstrap: [AppComponent], 
+    imports: [
+        BrowserModule,
         IonicModule.forRoot(),
         AppRoutingModule,
-        ComponentsModule], providers: [
+        ComponentsModule
+    ], 
+    providers: [
         AuthService,
         CoreProvider,
         AuthServiceGuard,
         DatePipe,
+        { provide: ApiConfiguration, useValue: { rootUrl: environment.endpoint } },
         { provide: HTTP_INTERCEPTORS, useClass: ApiAuthInterceptor, multi: true },
         { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
         provideHttpClient(withInterceptorsFromDi())
-    ] })
+    ]
+})
 export class AppModule { }

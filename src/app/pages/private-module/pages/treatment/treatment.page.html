@@ -1,49 +1,53 @@
 <app-navbar></app-navbar>
 
 <ion-content color="light">
-  @if (isLoading()) {
-    <!-- Skeleton Form Button -->
-    <div class="ion-text-center ion-margin-bottom ion-margin-top animation-fade-in">
-      <ion-skeleton-text [animated]="true" style="width: 220px; height: 44px; border-radius: 22px; margin: 0 auto;"></ion-skeleton-text>
-    </div>
 
-    <!-- Skeleton Table -->
-    <ion-card class="table-card animation-fade-in">
-      <ion-list lines="full">
-        <ion-list-header color="primary" class="ion-no-padding list-header">
-          <ion-grid>
-            <ion-row class="ion-align-items-center">
-              <ion-col size="4"><ion-label>Fecha</ion-label></ion-col>
-              <ion-col size="4" class="ion-text-center"><ion-label>Producto</ion-label></ion-col>
-              <ion-col size="4" class="ion-text-end"><ion-label>Acciones</ion-label></ion-col>
-            </ion-row>
-          </ion-grid>
-        </ion-list-header>
+  <div class="page-container">
+    
+    @if (isLoading()) {
+      <!-- Skeleton Form Button -->
+      <div class="ion-text-center ion-margin-bottom ion-margin-top animation-fade-in">
+        <ion-skeleton-text [animated]="true" style="width: 220px; height: 44px; border-radius: 22px; margin: 0 auto;"></ion-skeleton-text>
+      </div>
 
-        @for (i of [1, 2, 3]; track i) {
-          <ion-item class="grid-item">
+      <!-- Skeleton Table -->
+      <ion-card class="table-card animation-fade-in">
+        <ion-list lines="full">
+          <ion-list-header color="primary" class="ion-no-padding list-header">
             <ion-grid>
               <ion-row class="ion-align-items-center">
-                <ion-col size="4">
-                  <ion-skeleton-text [animated]="true" style="width: 80%; height: 18px; border-radius: 4px;"></ion-skeleton-text>
-                </ion-col>
-                <ion-col size="4" class="ion-text-center">
-                  <ion-skeleton-text [animated]="true" style="width: 70px; height: 22px; border-radius: 12px; margin: 0 auto;"></ion-skeleton-text>
-                </ion-col>
-                <ion-col size="4" style="display: flex; justify-content: flex-end; gap: 10px;">
-                  <ion-skeleton-text [animated]="true" style="width: 30px; height: 30px; border-radius: 50%; margin: 0;"></ion-skeleton-text>
-                  <ion-skeleton-text [animated]="true" style="width: 30px; height: 30px; border-radius: 50%; margin: 0;"></ion-skeleton-text>
-                </ion-col>
+                <ion-col size="4"><ion-label>Fecha</ion-label></ion-col>
+                <ion-col size="4" class="ion-text-center"><ion-label>Producto</ion-label></ion-col>
+                <ion-col size="4" class="ion-text-end"><ion-label>Acciones</ion-label></ion-col>
               </ion-row>
             </ion-grid>
-          </ion-item>
-        }
-      </ion-list>
-    </ion-card>
+          </ion-list-header>
 
-  } @else {
-    <div class="page-container">
+          @for (i of [1, 2, 3]; track i) {
+            <ion-item class="grid-item">
+              <ion-grid>
+                <ion-row class="ion-align-items-center">
+                  <ion-col size="4">
+                    <ion-skeleton-text [animated]="true" style="width: 80%; height: 18px; border-radius: 4px;"></ion-skeleton-text>
+                  </ion-col>
+                  <ion-col size="4" class="ion-text-center">
+                    <ion-skeleton-text [animated]="true" style="width: 70px; height: 22px; border-radius: 12px; margin: 0 auto;"></ion-skeleton-text>
+                  </ion-col>
+                  <ion-col size="4" style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <ion-skeleton-text [animated]="true" style="width: 30px; height: 30px; border-radius: 50%; margin: 0;"></ion-skeleton-text>
+                    <ion-skeleton-text [animated]="true" style="width: 30px; height: 30px; border-radius: 50%; margin: 0;"></ion-skeleton-text>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card>
+
+    } @else {
       
+      <app-navigation-button [text]="'Volver al Puesto de Mandos'"></app-navigation-button>
+
       <!-- Form button -->
       @if (formMode() === 'hidden') {
         <div class="ion-text-center ion-margin-bottom ion-margin-top animation-fade-in">
@@ -236,6 +240,6 @@
           <p>Añade el primer tratamiento fitosanitario de la campaña para registrarlo en tu CUE.</p>
         </div>
       }
-    </div>
-  }
+    }
+  </div>
 </ion-content>

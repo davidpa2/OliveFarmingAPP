@@ -1,17 +1,24 @@
 <ion-header class="ion-no-border">
   <ion-toolbar class="custom-toolbar">
-    
-    <div slot="start" class="brand-container" (click)="core.navigate('/')">
-      <ion-thumbnail class="brand-logo">
-        <img src="assets/icon/favicon.png" alt="Olive Farming Logo">
-      </ion-thumbnail>
-      <ion-title class="brand-title">Olive Farming</ion-title>
-    </div>
+
+    <ion-buttons slot="start">
+      <ion-menu-toggle menu="main-menu" [autoHide]="false">
+        <ion-button fill="clear" class="brand-menu-btn">
+          <ion-thumbnail class="brand-logo">
+            <img src="assets/icon/favicon.png" alt="Olive Farming Logo">
+          </ion-thumbnail>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+
+    <ion-title class="brand-title" (click)="core.navigate('/')">
+      Olive Farming
+    </ion-title>
 
     <ion-buttons slot="end">
       @if (!core.isLoggedIn) {
         <ion-button class="login-btn" (click)="core.navigate('/auth/login')">
-          Iniciar sesión 
+          Iniciar sesión
           <ion-icon slot="end" name="log-in-outline"></ion-icon>
         </ion-button>
       }
@@ -22,8 +29,8 @@
         </ion-button>
 
         <!-- Popover menu -->
-        <ion-popover #popover [isOpen]="isPopoverOpen" [event]="popoverEvent" 
-                      (didDismiss)="isPopoverOpen = false" side="bottom" alignment="end">
+        <ion-popover #popover [isOpen]="isPopoverOpen" [event]="popoverEvent" (didDismiss)="isPopoverOpen = false"
+          side="bottom" alignment="end">
           <ng-template>
             <ion-content>
               <ion-list lines="none">
@@ -31,7 +38,6 @@
                 <ion-list-header class="popover-header">
                   <ion-label>
                     <h2>Hola, {{core.user.name}} {{core.user.surname}}</h2>
-                    <!-- <p>{{core.user.surname}}</p> -->
                   </ion-label>
                 </ion-list-header>
 
@@ -39,7 +45,7 @@
                   <ion-icon name="person-circle-outline" slot="start"></ion-icon>
                   <ion-label>Perfil y Explotación</ion-label>
                 </ion-item>
-                
+
                 <!-- Logout button -->
                 <ion-item button (click)="logout()" color="danger" detail="false" class="logout-item">
                   <ion-icon slot="start" name="power-outline"></ion-icon>

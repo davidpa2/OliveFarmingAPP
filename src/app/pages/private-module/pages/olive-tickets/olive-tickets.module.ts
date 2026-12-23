@@ -9,6 +9,7 @@ import { OliveTicketsPageRoutingModule } from './olive-tickets-routing.module';
 import { OliveTicketsPage } from './olive-tickets.page';
 import { ComponentsModule } from 'src/app/components/components.module';
 import { OliveTicketsChartsComponent } from 'src/app/components/olive-tickets-charts/olive-tickets-charts.component';
+import { NavigationButtonComponent } from 'src/app/components/navigation-button/navigation-button.component';
 
 @NgModule({
   imports: [
@@ -18,7 +19,8 @@ import { OliveTicketsChartsComponent } from 'src/app/components/olive-tickets-ch
     ReactiveFormsModule,
     OliveTicketsPageRoutingModule,
     ComponentsModule,
-    OliveTicketsChartsComponent
+    OliveTicketsChartsComponent,
+    NavigationButtonComponent
   ],
   declarations: [OliveTicketsPage]
 })

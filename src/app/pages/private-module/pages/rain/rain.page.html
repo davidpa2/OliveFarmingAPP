@@ -1,6 +1,7 @@
 <app-navbar></app-navbar>
 
 <ion-content color="light">
+  <div class="page-container">
 
   @if (isLoading) {
     <!-- Skeleton Form Button -->
@@ -66,8 +67,9 @@
       <ion-skeleton-text [animated]="true" style="width: 100%; height: 200px; border-radius: 8px;"></ion-skeleton-text>
     </ion-card>
 
-  } @else {
-    <div class="page-container">
+  } @else {  
+
+      <app-navigation-button [text]="'Volver al Puesto de Mandos'"></app-navigation-button>
 
       <!-- Season selector -->
       <div class="season-selector ion-padding-horizontal ion-margin-top">
@@ -121,7 +123,7 @@
                 </ion-input>
                 <ion-popover trigger="datePopover" alignment="center">
                   <ng-template>
-                    <ion-datetime (ionChange)="changeDate($event)" presentation="date"></ion-datetime>
+                    <ion-datetime [value]="rainDate" (ionChange)="changeDate($event)" presentation="date"></ion-datetime>
                   </ng-template>
                 </ion-popover>
               </ion-col>
@@ -228,6 +230,6 @@
         <canvas #RainChart>{{ chart }}</canvas>
       </ion-card>
 
-    </div>
-  }
+    }
+  </div>
 </ion-content>
