@@ -1,0 +1,17 @@
+<ion-card class="chart-card ion-margin-top ion-padding animation-fade-in">
+  <ion-segment [value]="selectedChart()" mode="ios" (ionChange)="onChartTabChange($event)" class="ion-margin-bottom">
+    <ion-segment-button value="monthly">
+      <ion-label>Por mes</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="cumulative">
+      <ion-label>Acumulada</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="history">
+      <ion-label>Litros / Año</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="chart-wrapper">
+    <canvas #rainChart></canvas>
+  </div>
+</ion-card>

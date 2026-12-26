@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 import { ComponentsModule } from 'src/app/components/components.module';
 import { FormsModule } from '@angular/forms';
 import { NavigationButtonComponent } from 'src/app/components/navigation-button/navigation-button.component';
+import { RainChartsComponent } from 'src/app/components/rain-charts/rain-charts.component';
 
 
 
@@ -17,7 +18,8 @@ import { NavigationButtonComponent } from 'src/app/components/navigation-button/
     RainRoutingModule,
     ComponentsModule,
     FormsModule,
-    NavigationButtonComponent
+    NavigationButtonComponent,
+    RainChartsComponent
 ]
 })
 export class RainModule { }

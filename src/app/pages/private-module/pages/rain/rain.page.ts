@@ -1,7 +1,6 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { EditRainLogDto, RainLog, SeasonLitersDto } from 'src/app/services/api/models';
+import { Component, OnInit } from '@angular/core';
+import { EditRainLogDto, RainLog, RainSeasonSummaryDto, SeasonLitersDto } from 'src/app/services/api/models';
 import { CoreProvider } from 'src/app/services/core';
-import { Chart, registerables } from 'chart.js';
 import { DatePipe } from '@angular/common';
 
 export interface RainSeasons {
@@ -35,20 +34,17 @@ export class RainPage implements OnInit {
 
   isOlderSeason: boolean = false;
 
-  chart: any;
-  ctx: any;
+  seasonsSummary: RainSeasonSummaryDto[] = [];
 
-  @ViewChild('RainChart') rainChart!: ElementRef;
-
-  constructor(public core: CoreProvider, private datePipe: DatePipe) {
-    Chart.register(...registerables)
-  }
+  constructor(public core: CoreProvider, private datePipe: DatePipe) {}
 
   ngOnInit() {
     if (!this.core.season.currentSeason) this.core.season.setCurrentSeason();
     this.selectedTab = this.core.season.currentSeason;
 
     this.updateSeason(this.selectedTab, false);
+
+    this.loadSeasonsSummary();
   }
 
   manageRainForm() {
@@ -69,9 +65,7 @@ export class RainPage implements OnInit {
     this.selectedTab = season;
     this.isOlderSeason = this.core.season.isOlderSeason(this.selectedTab);
 
-    if (this.rainSeasons[season]) {
-      this.createChart();
-    } else {
+    if (!this.rainSeasons[season]) {
       this.updateSeason(season, false);
     }
 
@@ -88,6 +82,7 @@ export class RainPage implements OnInit {
       this.rainDate = '';
 
       this.formMode = 'hidden';
+      this.loadSeasonsSummary();
     }, (err: any) => {
       console.log(err);
     });
@@ -117,6 +112,8 @@ export class RainPage implements OnInit {
         this.liters = null;
         this.rainDate = '';
         this.formMode = 'hidden';
+
+        this.loadSeasonsSummary();
       }, (err: any) => {
         console.log(err);
       }
@@ -138,6 +135,8 @@ export class RainPage implements OnInit {
               () => {
                 this.previousRainLogs = this.rainSeasons[this.selectedTab];
                 this.updateSeason(this.selectedTab, false, true);
+
+                this.loadSeasonsSummary();
               }, (err: any) => {
                 console.log(err);
               }
@@ -156,7 +155,6 @@ export class RainPage implements OnInit {
 
   updateSeason(season: string, animation: boolean, deleting: boolean = false) {
     this.isLoading = true;
-    this.destroyChart(false, false);
 
     this.core.rain.findBySeason({ seasonName: season },
       (res: RainLog[]) => {
@@ -179,7 +177,6 @@ export class RainPage implements OnInit {
         }
 
         this.updateSeasonLiters();
-        console.log(this.rainSeasons);
         this.isLoading = false;
 
       }, (err: any) => {
@@ -187,7 +184,7 @@ export class RainPage implements OnInit {
           // There are no logs
           this.rainSeasons[season] = [];
           this.updateSeasonLiters();
-          this.destroyChart(true);
+
         } else {
           console.log(err);
           this.core.errorToast(null, "Ha habido un problema al obtener los registros de lluvia en la temporada " + season, 5000);
@@ -207,15 +204,11 @@ export class RainPage implements OnInit {
     this.core.rain.seasonLiters({ seasonName: this.selectedTab },
       (res: SeasonLitersDto) => {
         if (res.liters) {
-          this.seasonsTotalLiters[this.selectedTab] = res.liters;
+          this.seasonsTotalLiters[this.selectedTab] = res.liters || 0;
 
           if (this.selectedTab === this.core.season.currentSeason) {
-            this.core.season.currentSeasonLiters = res.liters;
+            this.core.season.currentSeasonLiters = res.liters || 0;
           }
-
-          this.createChart();
-        } else {
-          this.destroyChart(true);
         }
       }, (err: any) => {
         console.log(err)
@@ -223,59 +216,13 @@ export class RainPage implements OnInit {
     );
   }
 
-  createChart() {
-    this.ctx = this.rainChart.nativeElement.getContext('2d');
-
-    var labels: string[] = []
-    var liters: number[] = []
-
-    this.rainSeasons[this.selectedTab].forEach(element => {
-      labels.push(this.datePipe.transform(element.date)!);
-      liters.push(element.liters || 0);
-    });
-
-    if (liters.length) {
-      this.destroyChart(false, false);
-      console.log('Generating chart...');
-      this.chart = new Chart(this.ctx, {
-        type: 'bar', //this denotes tha type of chart
-
-        data: {// values on X-Axis
-          labels: labels.reverse(),
-          datasets: [
-            {
-              label: `Litros de lluvia temporada ${this.selectedTab}`,
-              data: liters.reverse(),
-              backgroundColor: 'limegreen'
-            },
-            // {
-            //   label: "Profit",
-            //   data: ['542', '542', '536', '327', '17',
-            //     '0.00', '538', '541'],
-            //   backgroundColor: 'limegreen'
-            // }
-          ]
-        },
-        options: {
-          aspectRatio: 2.5
-        }
-      });
-
-    } else {
-      this.destroyChart(true);
-    }
-  }
-
-  destroyChart(animation: boolean, hideChart: boolean = true) {
-    var chartDiv = document.getElementById("RainChart")!;
-    if (this.chart) {
-      if (hideChart) {
-        setTimeout(() => {
-          this.chart.destroy();
-        }, 2000);
-      } else {
-        this.chart.destroy();
-      }
-    }
+  loadSeasonsSummary() {
+    this.core.rain.seasonsSummary(
+      {  },
+      (res: RainSeasonSummaryDto[]) => {
+        this.seasonsSummary = res;
+      },
+      (err: any) => console.error(err)
+    );
   }
 }

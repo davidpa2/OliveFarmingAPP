@@ -34,20 +34,6 @@ ion-segment-button ion-label {
     }
 }
 
-// Graphic
-.chart-card {
-    border-radius: 16px;
-    background-color: white;
-
-    &.dNone {
-        display: none;
-    }
-
-    &.dBlock {
-        display: block;
-    }
-}
-
 // Improved animations
 .appearTr {
     animation: slideInUp 0.5s ease-out forwards;
