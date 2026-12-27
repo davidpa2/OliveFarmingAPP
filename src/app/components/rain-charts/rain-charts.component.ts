@@ -1,7 +1,8 @@
-import { Component, ElementRef, effect, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { Chart, registerables } from 'chart.js';
 import { RainLog, RainSeasonSummaryDto } from 'src/app/services/api/models';
+import { CoreProvider } from 'src/app/services/core';
 
 Chart.register(...registerables);
 
@@ -12,14 +13,29 @@ Chart.register(...registerables);
   imports: [IonicModule]
 })
 export class RainChartsComponent {
+  private core = inject(CoreProvider);
+
   logs = input<RainLog[]>([]);
   seasonsSummary = input<RainSeasonSummaryDto[]>([]);
   selectedSeason = input.required<string>();
 
   selectedChart = signal<'monthly' | 'cumulative' | 'history'>('cumulative');
+  compareSeason = signal<string | null>(null);
+  compareLogs = signal<RainLog[]>([]);
   chartCanvas = viewChild<ElementRef<HTMLCanvasElement>>('rainChart');
 
-  // Agricultural year: From september to august
+  // Caché local para no pedir dos veces la misma temporada a comparar
+  private compareCache: Record<string, RainLog[]> = {};
+
+  // Opciones del desplegable: todas las campañas con datos excepto la activa (más recientes primero)
+  compareOptions = computed(() =>
+    this.seasonsSummary()
+      .map(s => s.seasonName || '')
+      .filter(name => name && name !== this.selectedSeason())
+      .reverse()
+  );
+
+  // Orden del año agrícola: Septiembre (8) -> Agosto (7)
   private readonly agriMonths = [
     { index: 8, label: 'Sep' },
     { index: 9, label: 'Oct' },
@@ -43,15 +59,19 @@ export class RainChartsComponent {
       const summary = this.seasonsSummary();
       const season = this.selectedSeason();
 
+      // Si el usuario cambia arriba a la misma temporada que estaba comparando, se ignora la comparación
+      const compSeason = this.compareSeason() === season ? null : this.compareSeason();
+      const compLogs = compSeason ? this.compareLogs() : [];
+
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
       let chart: Chart;
       if (mode === 'monthly') {
-        chart = this.buildMonthlyChart(ctx, logs, season);
+        chart = this.buildMonthlyChart(ctx, logs, season, compLogs, compSeason);
       } else if (mode === 'cumulative') {
-        chart = this.buildCumulativeChart(ctx, logs, season);
+        chart = this.buildCumulativeChart(ctx, logs, season, compLogs, compSeason);
       } else {
         chart = this.buildHistoryChart(ctx, summary, season);
       }
@@ -64,6 +84,36 @@ export class RainChartsComponent {
     this.selectedChart.set(event.detail.value);
   }
 
+  onCompareChange(event: any) {
+    const season: string | null = event.detail.value;
+    this.compareSeason.set(season);
+
+    if (!season) {
+      this.compareLogs.set([]);
+      return;
+    }
+
+    if (this.compareCache[season]) {
+      this.compareLogs.set(this.compareCache[season]);
+      return;
+    }
+
+    this.core.rain.findBySeason(
+      { seasonName: season },
+      (res: RainLog[]) => {
+        this.compareCache[season] = res || [];
+        // Comprobamos que el usuario no haya cambiado de opinión mientras cargaba
+        if (this.compareSeason() === season) {
+          this.compareLogs.set(this.compareCache[season]);
+        }
+      },
+      (err: any) => {
+        console.error('Error cargando temporada para comparar:', err);
+        this.compareLogs.set([]);
+      }
+    );
+  }
+
   private getMonthlyTotals(logs: RainLog[]): number[] {
     const totalsByMonth = new Map<number, number>();
     for (const log of logs) {
@@ -74,25 +124,55 @@ export class RainChartsComponent {
     return this.agriMonths.map(m => Math.round((totalsByMonth.get(m.index) || 0) * 10) / 10);
   }
 
-  private buildMonthlyChart(ctx: CanvasRenderingContext2D, logs: RainLog[], season: string): Chart {
-    const labels = this.agriMonths.map(m => m.label);
-    const data = this.getMonthlyTotals(logs);
+  private getCumulativeTotals(logs: RainLog[]): number[] {
+    let acc = 0;
+    return this.getMonthlyTotals(logs).map(val => {
+      acc = Math.round((acc + val) * 10) / 10;
+      return acc;
+    });
+  }
+
+  private buildMonthlyChart(
+    ctx: CanvasRenderingContext2D,
+    logs: RainLog[],
+    season: string,
+    compLogs: RainLog[],
+    compSeason: string | null
+  ): Chart {
+    const datasets: any[] = [{
+      label: season,
+      data: this.getMonthlyTotals(logs),
+      backgroundColor: '#3880ff',
+      borderRadius: 6
+    }];
+
+    if (compSeason && compLogs.length) {
+      datasets.push({
+        label: compSeason,
+        data: this.getMonthlyTotals(compLogs),
+        backgroundColor: 'rgba(255, 196, 9, 0.78)',
+        borderRadius: 6
+      });
+    }
 
     return new Chart(ctx, {
       type: 'bar',
       data: {
-        labels,
-        datasets: [{
-          label: `Litros / mes (${season})`,
-          data,
-          backgroundColor: '#3880ff',
-          borderRadius: 6
-        }]
+        labels: this.agriMonths.map(m => m.label),
+        datasets
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#e0e0e0' } },
+          tooltip: {
+            callbacks: {
+              label: (item) => ` ${item.dataset.label}: ${item.parsed.y} L`
+            }
+          }
+        },
         scales: {
           x: { ticks: { color: '#bdbdbd' }, grid: { display: false } },
           y: { ticks: { color: '#bdbdbd', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
@@ -101,43 +181,64 @@ export class RainChartsComponent {
     });
   }
 
-  private buildCumulativeChart(ctx: CanvasRenderingContext2D, logs: RainLog[], season: string): Chart {
-    const labels = this.agriMonths.map(m => m.label);
-    const monthly = this.getMonthlyTotals(logs);
+  private buildCumulativeChart(
+    ctx: CanvasRenderingContext2D,
+    logs: RainLog[],
+    season: string,
+    compLogs: RainLog[],
+    compSeason: string | null
+  ): Chart {
+    const datasets: any[] = [{
+      label: season,
+      data: this.getCumulativeTotals(logs),
+      borderColor: '#3880ff',
+      backgroundColor: 'rgba(56, 128, 255, 0.2)',
+      pointBackgroundColor: '#3880ff',
+      pointBorderColor: '#ffffff',
+      pointBorderWidth: 1.5,
+      pointRadius: 5,
+      pointHoverRadius: 7,
+      pointHitRadius: 18,
+      tension: 0.3,
+      fill: true
+    }];
 
-    let acc = 0;
-    const cumulative = monthly.map(val => {
-      acc = Math.round((acc + val) * 10) / 10;
-      return acc;
-    });
+    if (compSeason && compLogs.length) {
+      datasets.push({
+        label: compSeason,
+        data: this.getCumulativeTotals(compLogs),
+        borderColor: '#ffc409',
+        backgroundColor: 'transparent',
+        borderDash: [6, 4],
+        pointBackgroundColor: '#ffc409',
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 1.5,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        pointHitRadius: 18,
+        tension: 0.3,
+        fill: false
+      });
+    }
 
     return new Chart(ctx, {
       type: 'line',
       data: {
-        labels,
-        datasets: [{
-          label: `Acumulada (${season})`,
-          data: cumulative,
-          borderColor: '#3880ff',
-          backgroundColor: 'rgba(56, 128, 255, 0.2)',
-          pointBackgroundColor: '#3880ff',
-          pointBorderColor: '#ffffff',
-          pointBorderWidth: 1.5,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-          pointHitRadius: 18,
-          tension: 0.3,
-          fill: true
-        }]
+        labels: this.agriMonths.map(m => m.label),
+        datasets
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        interaction: {
-          mode: 'index',
-          intersect: false
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#e0e0e0' } },
+          tooltip: {
+            callbacks: {
+              label: (item) => ` ${item.dataset.label}: ${item.parsed.y} L`
+            }
+          }
         },
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
         scales: {
           x: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.06)' } },
           y: { ticks: { color: '#bdbdbd', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
@@ -165,7 +266,14 @@ export class RainChartsComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
+        plugins: {
+          legend: { labels: { color: '#e0e0e0' } },
+          tooltip: {
+            callbacks: {
+              label: (item) => ` ${item.parsed.y} L`
+            }
+          }
+        },
         scales: {
           x: { ticks: { color: '#bdbdbd' }, grid: { display: false } },
           y: { ticks: { color: '#bdbdbd', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
