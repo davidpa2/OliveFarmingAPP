@@ -24,10 +24,10 @@ export class RainChartsComponent {
   compareLogs = signal<RainLog[]>([]);
   chartCanvas = viewChild<ElementRef<HTMLCanvasElement>>('rainChart');
 
-  // Caché local para no pedir dos veces la misma temporada a comparar
+  // Local cache to store comparing season
   private compareCache: Record<string, RainLog[]> = {};
 
-  // Opciones del desplegable: todas las campañas con datos excepto la activa (más recientes primero)
+  // Compare season options
   compareOptions = computed(() =>
     this.seasonsSummary()
       .map(s => s.seasonName || '')
@@ -35,20 +35,19 @@ export class RainChartsComponent {
       .reverse()
   );
 
-  // Orden del año agrícola: Septiembre (8) -> Agosto (7)
   private readonly agriMonths = [
-    { index: 8, label: 'Sep' },
-    { index: 9, label: 'Oct' },
-    { index: 10, label: 'Nov' },
-    { index: 11, label: 'Dic' },
-    { index: 0, label: 'Ene' },
-    { index: 1, label: 'Feb' },
-    { index: 2, label: 'Mar' },
-    { index: 3, label: 'Abr' },
-    { index: 4, label: 'May' },
-    { index: 5, label: 'Jun' },
-    { index: 6, label: 'Jul' },
-    { index: 7, label: 'Ago' }
+    { index: 8, label: 'Sep', fullName: 'Septiembre' },
+    { index: 9, label: 'Oct', fullName: 'Octubre' },
+    { index: 10, label: 'Nov', fullName: 'Noviembre' },
+    { index: 11, label: 'Dic', fullName: 'Diciembre' },
+    { index: 0, label: 'Ene', fullName: 'Enero' },
+    { index: 1, label: 'Feb', fullName: 'Febrero' },
+    { index: 2, label: 'Mar', fullName: 'Marzo' },
+    { index: 3, label: 'Abr', fullName: 'Abril' },
+    { index: 4, label: 'May', fullName: 'Mayo' },
+    { index: 5, label: 'Jun', fullName: 'Junio' },
+    { index: 6, label: 'Jul', fullName: 'Julio' },
+    { index: 7, label: 'Ago', fullName: 'Agosto' }
   ];
 
   constructor() {
@@ -59,7 +58,7 @@ export class RainChartsComponent {
       const summary = this.seasonsSummary();
       const season = this.selectedSeason();
 
-      // Si el usuario cambia arriba a la misma temporada que estaba comparando, se ignora la comparación
+      // Ignore compare if the user changes to the compared season
       const compSeason = this.compareSeason() === season ? null : this.compareSeason();
       const compLogs = compSeason ? this.compareLogs() : [];
 
@@ -102,7 +101,8 @@ export class RainChartsComponent {
       { seasonName: season },
       (res: RainLog[]) => {
         this.compareCache[season] = res || [];
-        // Comprobamos que el usuario no haya cambiado de opinión mientras cargaba
+
+        // Check if the user changed the season while charging
         if (this.compareSeason() === season) {
           this.compareLogs.set(this.compareCache[season]);
         }
@@ -169,6 +169,7 @@ export class RainChartsComponent {
           legend: { labels: { color: '#e0e0e0' } },
           tooltip: {
             callbacks: {
+              title: (items) => this.agriMonths[items[0].dataIndex]?.fullName || '',
               label: (item) => ` ${item.dataset.label}: ${item.parsed.y} L`
             }
           }
@@ -235,6 +236,7 @@ export class RainChartsComponent {
           legend: { labels: { color: '#e0e0e0' } },
           tooltip: {
             callbacks: {
+              title: (items) => this.agriMonths[items[0].dataIndex]?.fullName || '',
               label: (item) => ` ${item.dataset.label}: ${item.parsed.y} L`
             }
           }
