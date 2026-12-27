@@ -912,6 +912,45 @@
         }
       }
     },
+    "/api/Rain/seasonsSummary": {
+      "get": {
+        "tags": [
+          "Rain"
+        ],
+        "operationId": "RainSeasonsSummary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RainSeasonSummaryDTO"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RainSeasonSummaryDTO"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RainSeasonSummaryDTO"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Seasons": {
       "get": {
         "tags": [
@@ -1570,6 +1609,20 @@
           "seasonName": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RainSeasonSummaryDTO": {
+        "type": "object",
+        "properties": {
+          "seasonName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalLiters": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false

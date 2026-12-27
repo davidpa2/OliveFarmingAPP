@@ -11,6 +11,7 @@ export type { PlotCreateDto } from './models/plot-create-dto';
 export type { PlotDto } from './models/plot-dto';
 export type { RainLog } from './models/rain-log';
 export type { RainLogCreateDto } from './models/rain-log-create-dto';
+export type { RainSeasonSummaryDto } from './models/rain-season-summary-dto';
 export type { SeasonCountDto } from './models/season-count-dto';
 export type { SeasonKilogramsDto } from './models/season-kilograms-dto';
 export type { SeasonLitersDto } from './models/season-liters-dto';

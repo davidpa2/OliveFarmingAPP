@@ -81,6 +81,10 @@ export type { SeasonLiters$Plain$Params as SeasonLiters$Plain$Params } from './f
 export { seasonLiters$Plain as seasonLiters$Plain } from './fn/rain/season-liters-plain';
 export type { SeasonLiters$Json$Params as SeasonLiters$Json$Params } from './fn/rain/season-liters-json';
 export { seasonLiters$Json as seasonLiters$Json } from './fn/rain/season-liters-json';
+export type { RainSeasonsSummary$Plain$Params as RainSeasonsSummary$Plain$Params } from './fn/rain/rain-seasons-summary-plain';
+export { rainSeasonsSummary$Plain as rainSeasonsSummary$Plain } from './fn/rain/rain-seasons-summary-plain';
+export type { RainSeasonsSummary$Json$Params as RainSeasonsSummary$Json$Params } from './fn/rain/rain-seasons-summary-json';
+export { rainSeasonsSummary$Json as rainSeasonsSummary$Json } from './fn/rain/rain-seasons-summary-json';
 export type { GetAllSeasons$Plain$Params as GetAllSeasons$Plain$Params } from './fn/seasons/get-all-seasons-plain';
 export { getAllSeasons$Plain as getAllSeasons$Plain } from './fn/seasons/get-all-seasons-plain';
 export type { GetAllSeasons$Json$Params as GetAllSeasons$Json$Params } from './fn/seasons/get-all-seasons-json';

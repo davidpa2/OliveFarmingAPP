@@ -226,9 +226,13 @@
         </div>
       }
 
-      <ion-card id="RainChart" class="chart-card ion-margin-top ion-padding" [class.ion-hide]="!rainSeasons[selectedTab]?.length">
-        <canvas #RainChart>{{ chart }}</canvas>
-      </ion-card>
+      @if (rainSeasons[selectedTab]?.length || seasonsSummary.length) {
+        <app-rain-charts
+          [logs]="rainSeasons[selectedTab] || []"
+          [seasonsSummary]="seasonsSummary"
+          [selectedSeason]="selectedTab">
+        </app-rain-charts>
+      }
 
     }
   </div>

@@ -2,8 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { CoreProvider } from './core';
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration } from './api/api-configuration';
-import { deleteRainLog$Json, DeleteRainLog$Json$Params, editRainLog$Json, rainFindBySeason$Json, RainFindBySeason$Json$Params, newRainLog$Json, seasonLiters$Json, SeasonLiters$Json$Params } from './api/functions';
-import { EditRainLogDto, RainLog, RainLogCreateDto, SeasonLitersDto } from './api/models';
+import { deleteRainLog$Json, DeleteRainLog$Json$Params, editRainLog$Json, rainFindBySeason$Json, RainFindBySeason$Json$Params, newRainLog$Json, seasonLiters$Json, SeasonLiters$Json$Params, RainSeasonsSummary$Json$Params, rainSeasonsSummary$Json } from './api/functions';
+import { EditRainLogDto, RainLog, RainLogCreateDto, RainSeasonSummaryDto, SeasonLitersDto } from './api/models';
 
 @Injectable({
   providedIn: 'root'
@@ -149,6 +149,33 @@ export class RainService {
     };
 
     seasonLiters$Json(this.http, this.apiConfig.rootUrl, data).subscribe({
+      next: res => {
+        if (res) {
+          if (cbSuccess) cbSuccess(res.body);
+        }
+      },
+      error: err => {
+        handleErr(err);
+      }
+    })
+  }
+
+  public seasonsSummary(
+    data: RainSeasonsSummary$Json$Params,
+    cbSuccess: (rainSeasonsSummary: RainSeasonSummaryDto[]) => void,
+    cbErr: Function
+  ) {
+
+    const handleErr = (err: any) => {
+      if (cbErr) {
+        cbErr(err);
+      } else {
+        this.core.errorToast();
+        console.error('Error in Rain seasonsSummary request', err);
+      }
+    };
+
+    rainSeasonsSummary$Json(this.http, this.apiConfig.rootUrl, data).subscribe({
       next: res => {
         if (res) {
           if (cbSuccess) cbSuccess(res.body);

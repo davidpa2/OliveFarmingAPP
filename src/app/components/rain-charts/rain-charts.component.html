@@ -1,0 +1,29 @@
+<ion-card class="chart-card ion-margin-top ion-padding animation-fade-in">
+  <ion-segment [value]="selectedChart()" mode="ios" (ionChange)="onChartTabChange($event)" class="ion-margin-bottom">
+    <ion-segment-button value="cumulative">
+      <ion-label>Acumulada</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="monthly">
+      <ion-label>Por mes</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="history">
+      <ion-label>Litros / Año</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  @if (selectedChart() !== 'history' && compareOptions().length) {
+    <div class="compare-bar">
+      <ion-select label="Comparar con" interface="popover" [value]="compareSeason()" (ionChange)="onCompareChange($event)"
+        placeholder="Ninguna">
+        <ion-select-option [value]="null">Ninguna</ion-select-option>
+        @for (s of compareOptions(); track s) {
+        <ion-select-option [value]="s">{{ s }}</ion-select-option>
+        }
+      </ion-select>
+    </div>
+  }
+
+  <div class="chart-wrapper">
+    <canvas #rainChart></canvas>
+  </div>
+</ion-card>
