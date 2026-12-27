@@ -64,8 +64,12 @@ export class OliveTicketsChartsComponent {
           borderColor: '#16c60c',
           backgroundColor: 'rgba(22, 198, 12, 0.18)',
           pointBackgroundColor: '#16c60c',
+          pointBorderWidth: 1.5,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          pointHitRadius: 18,
           tension: 0.3,
-          fill: true
+          fill: true,
         }]
       },
       options: {
