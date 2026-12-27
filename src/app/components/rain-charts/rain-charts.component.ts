@@ -121,6 +121,11 @@ export class RainChartsComponent {
           borderColor: '#3880ff',
           backgroundColor: 'rgba(56, 128, 255, 0.2)',
           pointBackgroundColor: '#3880ff',
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 1.5,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          pointHitRadius: 18,
           tension: 0.3,
           fill: true
         }]
@@ -128,6 +133,10 @@ export class RainChartsComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
         plugins: { legend: { labels: { color: '#e0e0e0' } } },
         scales: {
           x: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.06)' } },
