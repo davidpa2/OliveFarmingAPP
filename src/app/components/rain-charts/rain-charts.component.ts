@@ -166,7 +166,7 @@ export class RainChartsComponent {
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { labels: { color: '#e0e0e0' } },
+          legend: { labels: { color: this.core.isDark ? '#bdbdbd' : '#555555' } },
           tooltip: {
             callbacks: {
               title: (items) => this.agriMonths[items[0].dataIndex]?.fullName || '',
@@ -175,8 +175,8 @@ export class RainChartsComponent {
           }
         },
         scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { display: false } },
-          y: { ticks: { color: '#bdbdbd', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+          x: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555' }, grid: { display: false } },
+          y: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
         }
       }
     });
@@ -233,7 +233,7 @@ export class RainChartsComponent {
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { labels: { color: '#e0e0e0' } },
+          legend: { labels: { color: this.core.isDark ? '#bdbdbd' : '#555555' } },
           tooltip: {
             callbacks: {
               title: (items) => this.agriMonths[items[0].dataIndex]?.fullName || '',
@@ -242,8 +242,8 @@ export class RainChartsComponent {
           }
         },
         scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          y: { ticks: { color: '#bdbdbd', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+          x: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          y: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
         }
       }
     });
@@ -269,7 +269,7 @@ export class RainChartsComponent {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: '#e0e0e0' } },
+          legend: { labels: { color: this.core.isDark ? '#bdbdbd' : '#555555' } },
           tooltip: {
             callbacks: {
               label: (item) => ` ${item.parsed.y} L`
@@ -277,8 +277,8 @@ export class RainChartsComponent {
           }
         },
         scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { display: false } },
-          y: { ticks: { color: '#bdbdbd', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+          x: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555' }, grid: { display: false } },
+          y: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555', callback: v => v + ' L' }, grid: { color: 'rgba(255,255,255,0.08)' } }
         }
       }
     });
