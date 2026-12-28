@@ -1,3 +1,19 @@
+ion-content {
+    --ion-color-primary: #2563eb;
+    --ion-color-primary-rgb: 37, 99, 235;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #2057cf;
+    --ion-color-primary-tint: #3b73ed;
+
+    --ion-color-secondary: #0284c7;
+    --ion-color-secondary-rgb: 2, 132, 199;
+    --ion-color-secondary-contrast: #ffffff;
+    --ion-color-secondary-contrast-rgb: 255, 255, 255;
+    --ion-color-secondary-shade: #0274af;
+    --ion-color-secondary-tint: #1b90cd;
+}
+
 .season-title {
     font-weight: 600;
     margin-bottom: 8px;
