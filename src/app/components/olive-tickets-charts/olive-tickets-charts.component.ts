@@ -2,6 +2,7 @@ import { Component, ElementRef, effect, input, signal, viewChild } from '@angula
 import { IonicModule } from '@ionic/angular';
 import { Chart, registerables } from 'chart.js';
 import { OliveTicket, SeasonSummaryDto } from 'src/app/services/api/models';
+import { CoreProvider } from 'src/app/services/core';
 
 Chart.register(...registerables);
 
@@ -19,7 +20,7 @@ export class OliveTicketsChartsComponent {
   selectedChart = signal<'efficiency' | 'history'>('efficiency');
   chartCanvas = viewChild<ElementRef<HTMLCanvasElement>>('ticketsChart');
 
-  constructor() {
+  constructor(private core: CoreProvider) {
     effect((onCleanup) => {
       const canvas = this.chartCanvas()?.nativeElement;
       const mode = this.selectedChart();
@@ -75,10 +76,10 @@ export class OliveTicketsChartsComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
+        plugins: { legend: { labels: { color: this.core.isDark ? '#bdbdbd' : '#555555' } } },
         scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.06)' } },
-          y: { ticks: { color: '#bdbdbd', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+          x: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+          y: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,0.08)' } }
         }
       }
     });
@@ -103,10 +104,10 @@ export class OliveTicketsChartsComponent {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#e0e0e0' } } },
+        plugins: { legend: { labels: { color: this.core.isDark ? '#bdbdbd' : '#555555' } } },
         scales: {
-          x: { ticks: { color: '#bdbdbd' }, grid: { display: false } },
-          y: { ticks: { color: '#bdbdbd' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+          x: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555' }, grid: { display: false } },
+          y: { ticks: { color: this.core.isDark ? '#bdbdbd' : '#555555' }, grid: { color: 'rgba(255,255,255,0.08)' } }
         }
       }
     });

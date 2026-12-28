@@ -42,6 +42,9 @@ export class CoreProvider {
   };
   public get isLoggedIn() { return this.auth.token !== ''; };
 
+  public get isDark(): boolean {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
 
   public findNewIndex(newArray: RainLog[], oldArray: RainLog[]) {
     if (oldArray) {
