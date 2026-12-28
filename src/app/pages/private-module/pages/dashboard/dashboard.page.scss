@@ -129,12 +129,12 @@
 
 .cueCard {
     background-image: url("/assets/OliveGif.gif");
-    background-color: #2e7d32; 
+    background-color: #0f766e; 
     background-size: cover;
     background-position: center;
 
     .cardOverlay {
-        background: linear-gradient(to bottom, rgba(56, 142, 60, 0.5), rgba(27, 94, 32, 0.95));
+        background: linear-gradient(to bottom, #0f766e80, #0d9488f2);
     }
 
     .headerFlex .cardIcon,

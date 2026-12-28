@@ -2,7 +2,8 @@
 // http://ionicframework.com/docs/theming/
 
 /** Ionic CSS Variables **/
-:root {
+:root,
+body {
   /** primary **/
   --ion-color-primary: #00c210;
   --ion-color-primary-rgb: 0, 194, 16;
@@ -83,26 +84,29 @@
    */
 
   body {
+    /** primary **/
     --ion-color-primary: #00c210;
-    --ion-color-primary-rgb: 92, 124, 255;
+    --ion-color-primary-rgb: 0, 194, 16;
     --ion-color-primary-contrast: #000000;
     --ion-color-primary-contrast-rgb: 0, 0, 0;
-    --ion-color-primary-shade: #516de0;
-    --ion-color-primary-tint: #6c89ff;
+    --ion-color-primary-shade: #00ab0e;
+    --ion-color-primary-tint: #1ac828;
 
+    /** secondary **/
     --ion-color-secondary: #808000;
-    --ion-color-secondary-rgb: 61, 194, 255;
+    --ion-color-secondary-rgb: 128, 128, 0;
     --ion-color-secondary-contrast: #ffffff;
     --ion-color-secondary-contrast-rgb: 255, 255, 255;
-    --ion-color-secondary-shade: #36abe0;
-    --ion-color-secondary-tint: #50c8ff;
+    --ion-color-secondary-shade: #717100;
+    --ion-color-secondary-tint: #8d8d1a;
 
+    /** tertiary **/
     --ion-color-tertiary: #4e3b31;
-    --ion-color-tertiary-rgb: 82, 96, 255;
+    --ion-color-tertiary-rgb: 78, 59, 49;
     --ion-color-tertiary-contrast: #ffffff;
     --ion-color-tertiary-contrast-rgb: 255, 255, 255;
-    --ion-color-tertiary-shade: #4854e0;
-    --ion-color-tertiary-tint: #6370ff;
+    --ion-color-tertiary-shade: #45342b;
+    --ion-color-tertiary-tint: #604f46;
 
     --ion-color-success: #2fdf75;
     --ion-color-success-rgb: 47, 223, 117;
