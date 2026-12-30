@@ -1,0 +1,152 @@
+ion-content {
+    --ion-color-primary: #881337;
+    --ion-color-primary-rgb: 136, 19, 55;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #781130;
+    --ion-color-primary-tint: #942b4b;
+
+    --ion-color-secondary: #9f1239;
+    --ion-color-secondary-rgb: 159, 18, 57;
+    --ion-color-secondary-contrast: #ffffff;
+    --ion-color-secondary-contrast-rgb: 255, 255, 255;
+    --ion-color-secondary-shade: #8c1032;
+    --ion-color-secondary-tint: #a92a4d;
+}
+
+.season-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+ion-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 16px;
+}
+
+ion-segment-button ion-label {
+    font-size: 16px;
+}
+
+// Summary card
+.summaryCard {
+    padding: 12px 6px;
+
+    .summaryCol {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 4px;
+    }
+
+    .summaryDivider {
+        border-left: 1px solid rgba(var(--ion-color-medium-rgb), 0.25);
+    }
+
+    .summaryLabel {
+        font-size: 0.78rem;
+        color: var(--ion-color-medium);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 4px;
+    }
+
+    .summaryValue {
+        font-size: 0.98rem;
+        font-weight: 700;
+    }
+}
+
+.incomeText {
+    color: var(--ion-color-success);
+}
+
+.expenseText {
+    color: var(--ion-color-danger);
+}
+
+// Table
+.grid-item {
+    --padding-start: 10px;
+    --padding-end: 10px;
+    --inner-padding-end: 0;
+}
+
+.dateCell {
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+}
+
+.descCol {
+    display: flex;
+    flex-direction: column;
+    padding-right: 4px;
+
+    .descTitle {
+        font-size: 0.82rem;
+        line-height: 1.25;
+    }
+
+    .categorySub {
+        font-size: 0.75rem;
+        color: var(--ion-color-medium);
+        margin-top: 2px;
+    }
+}
+
+.amountCell {
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.actionsCol {
+    display: flex;
+    justify-content: flex-end;
+
+    ion-button {
+        --padding-start: 4px;
+        --padding-end: 4px;
+        margin: 0;
+    }
+}
+
+.balanceBadge {
+    font-size: 0.95rem;
+    padding: 6px 10px;
+}
+
+// Empty State
+.empty-state {
+    margin-top: 40px;
+
+    ion-icon {
+        font-size: 4rem;
+        opacity: 0.5;
+        margin-bottom: 10px;
+    }
+
+    h3 {
+        color: var(--ion-color-dark);
+        font-weight: 600;
+    }
+
+    p {
+        color: var(--ion-color-medium);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .form-card .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        ion-button {
+            width: 100%;
+        }
+    }
+}

@@ -17,6 +17,7 @@ export class AppComponent {
     { title: 'Lluvias', url: '/private/rain', icon: 'rainy-outline' },
     { title: 'Cuaderno de campo', url: '/private/treatment', icon: 'leaf-outline' },
     { title: 'Vales de aceituna', url: '/private/olive-tickets', icon: 'olive-outline' },
+    { title: 'Balance de Campaña', url: '/private/balance', icon: 'wallet-outline' }
   ];
 
   constructor(private apiConfig: ApiConfiguration, public core: CoreProvider) {

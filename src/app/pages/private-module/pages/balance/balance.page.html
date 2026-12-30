@@ -1,0 +1,253 @@
+<app-navbar></app-navbar>
+
+<ion-content color="light">
+  <div class="page-container">
+
+    <app-navigation-button [text]="'Volver al Puesto de Mandos'"></app-navigation-button>
+
+    <!-- Season selector -->
+    <div class="season-selector ion-padding-horizontal ion-margin-top">
+      <ion-text color="medium">
+        <h4 class="season-title">Temporada agrícola</h4>
+      </ion-text>
+
+      @if (core.season.seasons.length > 0) {
+        <ion-segment [value]="selectedTab" mode="ios" scrollable="true" class="ion-margin-bottom">
+          @for (season of core.season.seasons; track season) {
+            <ion-segment-button [value]="season" (click)="changeSeason(season)">
+              <ion-label>{{ season }}</ion-label>
+            </ion-segment-button>
+          }
+        </ion-segment>
+      }
+    </div>
+
+    @if (isLoading) {
+      <!-- Skeleton summary -->
+      <ion-card class="summaryCard animation-fade-in">
+        <ion-grid>
+          <ion-row>
+            @for (i of [1, 2, 3]; track i) {
+              <ion-col size="4" class="ion-text-center">
+                <ion-skeleton-text [animated]="true" style="width: 60%; height: 14px; margin: 0 auto 6px;"></ion-skeleton-text>
+                <ion-skeleton-text [animated]="true" style="width: 80%; height: 20px; margin: 0 auto;"></ion-skeleton-text>
+              </ion-col>
+            }
+          </ion-row>
+        </ion-grid>
+      </ion-card>
+
+      <!-- Skeleton table -->
+      <ion-card class="table-card animation-fade-in">
+        <ion-list lines="full">
+          <ion-list-header color="primary" class="ion-no-padding list-header">
+            <ion-grid>
+              <ion-row>
+                <ion-col size="3"><ion-label>Fecha</ion-label></ion-col>
+                <ion-col size="4"><ion-label>Concepto</ion-label></ion-col>
+                <ion-col size="3" class="ion-text-end"><ion-label>Importe</ion-label></ion-col>
+                <ion-col size="2"></ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-list-header>
+          @for (i of [1, 2, 3]; track i) {
+            <ion-item>
+              <ion-skeleton-text [animated]="true" style="width: 100%; height: 22px; border-radius: 4px;"></ion-skeleton-text>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card>
+    } @else {
+
+      <!-- Season Summary Card -->
+      @if (currentRecords.length) {
+        <ion-card class="summaryCard animation-fade-in">
+          <ion-grid class="ion-no-padding">
+            <ion-row class="ion-align-items-center">
+              <ion-col size="4" class="summaryCol">
+                <span class="summaryLabel">Ingresos</span>
+                <span class="summaryValue incomeText">
+                  +{{ totalIncome | number:'1.2-2' }} €
+                </span>
+              </ion-col>
+
+              <ion-col size="4" class="summaryCol summaryDivider">
+                <span class="summaryLabel">Gastos</span>
+                <span class="summaryValue expenseText">
+                  -{{ totalExpense | number:'1.2-2' }} €
+                </span>
+              </ion-col>
+
+              <ion-col size="4" class="summaryCol summaryDivider">
+                <span class="summaryLabel">Balance</span>
+                <span class="summaryValue" [class.incomeText]="netBalance >= 0" [class.expenseText]="netBalance < 0">
+                  {{ netBalance >= 0 ? '+' : '' }}{{ netBalance | number:'1.2-2' }} €
+                </span>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card>
+      }
+
+      <!-- Add movement button -->
+      @if (formMode === 'hidden') {
+        <div class="ion-text-center ion-margin-bottom animation-fade-in">
+          <ion-button shape="round" class="btn-shadow" (click)="openInsertForm()">
+            <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+            Añadir gasto o ingreso
+          </ion-button>
+        </div>
+      }
+
+      <!-- Form -->
+      @if (formMode !== 'hidden') {
+        <ion-card class="form-card animation-slide-down">
+          <ion-card-header>
+            <ion-card-title color="primary">
+              {{ formMode === 'insert' ? 'Nuevo movimiento' : 'Editar movimiento' }}
+            </ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <!-- Expense / Income selector -->
+            <ion-segment [value]="recordType" mode="ios" (ionChange)="onTypeChange($event)" class="ion-margin-bottom ion-margin-top">
+              <ion-segment-button value="Expense">
+                <ion-label>Gasto (-)</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="Income">
+                <ion-label>Ingreso (+)</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+
+            <ion-row>
+              <ion-col size="12" size-md="6">
+                <ion-input type="number" [(ngModel)]="recordAmount" label="Importe (€)"
+                  labelPlacement="floating" placeholder="0.00" fill="outline" shape="round">
+                  <ion-icon slot="end" name="cash-outline" color="primary"></ion-icon>
+                </ion-input>
+              </ion-col>
+
+              <ion-col size="12" size-md="6">
+                <ion-input id="balanceDatePopover" [value]="recordDate | date:'dd/MM/yyyy'" type="text"
+                  label="Fecha" labelPlacement="floating" readonly fill="outline" shape="round">
+                  <ion-icon slot="end" name="calendar-outline" color="primary"></ion-icon>
+                </ion-input>
+                <ion-popover trigger="balanceDatePopover" alignment="center">
+                  <ng-template>
+                    <ion-datetime [value]="recordDate" (ionChange)="changeDate($event)" presentation="date"></ion-datetime>
+                  </ng-template>
+                </ion-popover>
+              </ion-col>
+
+              <ion-col size="12" size-md="6">
+                <ion-select [(ngModel)]="recordCategory" label="Categoría" labelPlacement="floating"
+                  fill="outline" shape="round" interface="popover">
+                  @for (cat of currentCategories; track cat) {
+                    <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+                  }
+                </ion-select>
+              </ion-col>
+
+              <ion-col size="12" size-md="6">
+                <ion-input type="text" [(ngModel)]="recordDescription" label="Descripción"
+                  labelPlacement="floating" placeholder="Ej. Cobre y abono foliar" fill="outline" shape="round">
+                  <ion-icon slot="end" name="document-text-outline" color="primary"></ion-icon>
+                </ion-input>
+              </ion-col>
+            </ion-row>
+
+            <div class="action-buttons ion-margin-top">
+              <ion-button shape="round" [disabled]="!isFormValid" (click)="manageForm()">
+                <ion-icon slot="start" name="save-outline"></ion-icon>
+                Guardar
+              </ion-button>
+
+              <ion-button shape="round" color="medium" fill="clear" (click)="formMode = 'hidden'">
+                Cancelar
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+
+      <!-- Records table -->
+      @if (currentRecords.length) {
+        <ion-card class="table-card">
+          <ion-list lines="full">
+
+            <ion-list-header color="primary" class="ion-no-padding list-header">
+              <ion-grid>
+                <ion-row class="ion-align-items-center">
+                  <ion-col size="2"><ion-label>Fecha</ion-label></ion-col>
+                  <ion-col size="4.5"><ion-label>Concepto</ion-label></ion-col>
+                  <ion-col size="2.5" class="ion-text-end"><ion-label>Importe</ion-label></ion-col>
+                  <ion-col size="3" class="ion-text-end"><ion-label>Acciones</ion-label></ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-list-header>
+
+            @for (rec of currentRecords; track rec.id) {
+              <ion-item class="grid-item">
+                <ion-grid class="ion-no-padding">
+                  <ion-row class="ion-align-items-center">
+                    <ion-col size="2">
+                      <span class="dateCell">{{ rec.date | date:'dd/MM/yy' }}</span>
+                    </ion-col>
+
+                    <ion-col size="4.5" class="descCol">
+                      <strong class="descTitle">{{ rec.description }}</strong>
+                      <span class="categorySub">{{ rec.category }}</span>
+                    </ion-col>
+
+                    <ion-col size="2.5" class="ion-text-end">
+                      <span class="amountCell"
+                        [class.incomeText]="rec.type === 'Income'"
+                        [class.expenseText]="rec.type === 'Expense'">
+                        {{ rec.type === 'Income' ? '+' : '-' }}{{ rec.amount | number:'1.2-2' }}€
+                      </span>
+                    </ion-col>
+
+                    <ion-col size="3" class="ion-text-end actionsCol">
+                      <ion-button fill="clear" size="small" color="medium" (click)="setEditForm(rec)">
+                        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                      </ion-button>
+                      <ion-button fill="clear" size="small" color="danger" (click)="deleteRecord(rec.id!)">
+                        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                      </ion-button>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </ion-item>
+            }
+
+            <!-- Total balance footer -->
+            <ion-item color="secondary" class="grid-item total-row">
+              <ion-grid class="ion-no-padding">
+                <ion-row class="ion-align-items-center">
+                  <ion-col size="6">
+                    <strong>Balance Temporada:</strong>
+                  </ion-col>
+                  <ion-col size="6" class="ion-text-end">
+                    <ion-badge [color]="netBalance >= 0 ? 'success' : 'danger'" mode="ios" class="balanceBadge">
+                      {{ netBalance >= 0 ? '+' : '' }}{{ netBalance | number:'1.2-2' }} €
+                    </ion-badge>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </ion-item>
+
+          </ion-list>
+        </ion-card>
+
+      } @else {
+        <!-- Empty State -->
+        <div class="empty-state ion-text-center ion-padding animation-fade-in">
+          <ion-icon name="wallet-outline" color="medium"></ion-icon>
+          <h3>Sin movimientos en esta campaña</h3>
+          <p>Añade tu primer gasto o ingreso para llevar el control económico del olivar.</p>
+        </div>
+      }
+
+    }
+  </div>
+</ion-content>
