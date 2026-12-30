@@ -77,13 +77,13 @@
                   </div>
 
                   @if (core.cue.lastTreatmentDate()) {
-                    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #c8e6c9; font-weight: 500;">
-                      Última aplicación: {{ core.cue.lastTreatmentDate() | date:'dd/MM/yyyy' }}
-                    </p>
+                  <p style="margin: 8px 0 0; font-size: 0.85rem; color: #c8e6c9; font-weight: 500;">
+                    Última aplicación: {{ core.cue.lastTreatmentDate() | date:'dd/MM/yyyy' }}
+                  </p>
                   } @else {
-                    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #c8e6c9; font-weight: 500;">
-                      Sin tratamientos registrados
-                    </p>
+                  <p style="margin: 8px 0 0; font-size: 0.85rem; color: #c8e6c9; font-weight: 500;">
+                    Sin tratamientos registrados
+                  </p>
                   }
                 </div>
 
@@ -127,6 +127,51 @@
                 <ion-button expand="block" shape="round" color="light" class="actionBtn"
                   (click)="core.navigate('/private/olive-tickets')">
                   Ver detalles
+                  <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+                </ion-button>
+              </ion-card-content>
+            </div>
+          </ion-card>
+        </ion-col>
+
+        <!-- BALANCE COL -->
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card class="moduleCard balanceCard animationFadeIn" style="animation-delay: 0.2s;">
+            <!-- Overlay -->
+            <div class="cardOverlay"></div>
+
+            <div class="cardContentWrapper">
+              <ion-card-header>
+                <div class="headerFlex">
+                  <ion-icon name="wallet-outline" class="cardIcon"></ion-icon>
+                  <ion-card-title>Balance de Campaña</ion-card-title>
+                </div>
+              </ion-card-header>
+
+              <ion-card-content>
+                <p class="description">
+                  Control económico de gastos, ingresos y rentabilidad del olivar.
+                </p>
+
+                <div class="statsGlassbox ion-margin-vertical ion-text-center">
+                  <p class="statsLabel">Campaña {{ core.season.currentSeason }}</p>
+
+                  <div class="litersHighlight">
+                    <span class="number">
+                      {{ core.balance.currentNet() >= 0 ? '+' : '' }}{{ core.balance.currentNet() | number:'1.2-2' }}
+                    </span>
+                    <span class="unit">€</span>
+                  </div>
+
+                  <p class="balanceBreakdown">
+                    +{{ core.balance.currentIncome() | number:'1.0-0' }} € ing. ·
+                    -{{ core.balance.currentExpense() | number:'1.0-0' }} € gast.
+                  </p>
+                </div>
+
+                <ion-button expand="block" shape="round" color="light" class="actionBtn"
+                  (click)="core.navigate('/private/balance')">
+                  Ver balance
                   <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
                 </ion-button>
               </ion-card-content>

@@ -36,7 +36,10 @@
 
     .cardOverlay {
         position: absolute;
-        top: 0; left: 0; right: 0; bottom: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 1;
     }
 
@@ -129,7 +132,7 @@
 
 .cueCard {
     background-image: url("/assets/OliveGif.gif");
-    background-color: #0f766e; 
+    background-color: #0f766e;
     background-size: cover;
     background-position: center;
 
@@ -167,6 +170,33 @@
     }
 }
 
+.balanceCard {
+    background-color: #881337;
+    background-size: cover;
+    background-position: center;
+
+    .cardOverlay {
+        background: linear-gradient(160deg, rgba(76, 5, 25, 0.78) 0%, rgba(159, 18, 57, 0.88) 100%);
+    }
+
+    .headerFlex .cardIcon,
+    .statsGlassbox .litersHighlight .unit {
+        color: #fda4af;
+    }
+
+    .balanceBreakdown {
+        margin: 8px 0 0;
+        font-size: 0.82rem;
+        color: #ffe4e6;
+        font-weight: 500;
+    }
+
+    .actionBtn {
+        --color: #881337;
+        font-weight: 600;
+    }
+}
+
 
 // ANIMATIONS
 .animationSlideDown {
@@ -184,6 +214,7 @@
         opacity: 0;
         transform: translateY(-15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -191,6 +222,11 @@
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

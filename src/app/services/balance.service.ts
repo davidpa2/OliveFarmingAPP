@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { ApiConfiguration } from './api/api-configuration';
 import { CoreProvider } from './core';
 import { BalanceSeasonSummaryDto, CreateFinancialRecordDto, EditFinancialRecordDto, FinancialRecord } from './api/models';
@@ -13,8 +13,16 @@ export class BalanceService {
   private http = inject(HttpClient);
   private apiConfig = inject(ApiConfiguration);
 
+  public currentIncome = signal<number>(0);
+  public currentExpense = signal<number>(0);
+  public currentNet = signal<number>(0);
+
   public init = (core: CoreProvider) => {
     this.core = core;
+
+    if (this.core.isLoggedIn) {
+      this.refreshDashboardSummary();
+    }
   };
 
   public findBySeason(
@@ -34,7 +42,10 @@ export class BalanceService {
     cbErr?: (err: any) => void
   ) {
     createFinancialRecord$Json(this.http, this.apiConfig.rootUrl, { body }).subscribe({
-      next: (res) => cbSuccess(res.body),
+      next: (res) => {
+        this.refreshDashboardSummary();
+        cbSuccess(res.body);
+      },
       error: (err) => cbErr ? cbErr(err) : this.core.errorToast(undefined, err)
     });
   }
@@ -45,7 +56,10 @@ export class BalanceService {
     cbErr?: (err: any) => void
   ) {
     editFinancialRecord$Json(this.http, this.apiConfig.rootUrl, { body }).subscribe({
-      next: (res) => cbSuccess(res.body),
+      next: (res) => {
+        this.refreshDashboardSummary();
+        cbSuccess(res.body);
+      },
       error: (err) => cbErr ? cbErr(err) : this.core.errorToast(undefined, err)
     });
   }
@@ -56,7 +70,10 @@ export class BalanceService {
     cbErr?: (err: any) => void
   ) {
     deleteFinancialRecord(this.http, this.apiConfig.rootUrl, params).subscribe({
-      next: () => cbSuccess(),
+      next: () => {
+        this.refreshDashboardSummary();
+        cbSuccess();
+      },
       error: (err) => cbErr ? cbErr(err) : this.core.errorToast(undefined, err)
     });
   }
@@ -68,6 +85,18 @@ export class BalanceService {
     balanceSeasonsSummary$Json(this.http, this.apiConfig.rootUrl).subscribe({
       next: (res) => cbSuccess(res.body || []),
       error: (err) => cbErr ? cbErr(err) : console.error(err)
+    });
+  }
+
+  public refreshDashboardSummary() {
+    this.seasonsSummary((summary) => {
+      if (!this.core.season.currentSeason) {
+        this.core.season.setCurrentSeason();
+      }
+      const current = summary.find(s => s.seasonName === this.core.season.currentSeason);
+      this.currentIncome.set(current?.totalIncome || 0);
+      this.currentExpense.set(current?.totalExpense || 0);
+      this.currentNet.set(current?.netBalance || 0);
     });
   }
 }

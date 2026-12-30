@@ -26,5 +26,7 @@ export class DashboardPage implements ViewWillEnter {
         }
       );
     }
+
+    this.core.balance.refreshDashboardSummary();
   }
 }
