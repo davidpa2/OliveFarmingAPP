@@ -91,10 +91,14 @@
 
       <!-- Add movement button -->
       @if (formMode === 'hidden') {
-        <div class="ion-text-center ion-margin-bottom animation-fade-in">
+        <div class="top-actions ion-margin-bottom animation-fade-in">
           <ion-button shape="round" class="btn-shadow" (click)="openInsertForm()">
             <ion-icon slot="start" name="add-circle-outline"></ion-icon>
             Añadir gasto o ingreso
+          </ion-button>
+
+          <ion-button shape="round" fill="outline" color="primary" (click)="openHarvestEstimator()" [disabled]="isEstimating">
+            <ion-icon name="calculator-outline"></ion-icon>
           </ion-button>
         </div>
       }

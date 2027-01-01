@@ -30,6 +30,13 @@ ion-segment-button ion-label {
     font-size: 20px;
 }
 
+.top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
 // Summary card
 .summaryCard {
     padding: 12px 6px;
